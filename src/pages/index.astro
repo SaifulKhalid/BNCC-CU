@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import WingCard from '../components/WingCard.astro';
 import CuInteractiveGallery from '../components/CuInteractiveGallery.astro';
+import TodoBadge from '../components/TodoBadge.astro';
 import { getAllWings, getLatestNotices } from '../lib/db';
 import type { Notice } from '../types';
 
@@ -124,6 +125,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
       <!-- Hero Visual Photo Montage Strip with Wing Logos -->
       <div class="mt-14 max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
         
+        <!-- SOURCE: wing Facebook page — permission pending, see PHOTO_SOURCING.md -->
         <!-- Army Card with Army Logo -->
         <a href="/wings/army" class="group relative rounded-2xl overflow-hidden border border-red-500/30 bg-bncc-card hover:border-red-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
           <div class="aspect-[4/3] overflow-hidden bg-slate-900">
@@ -147,6 +149,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           </div>
         </a>
 
+        <!-- SOURCE: wing Facebook page — permission pending, see PHOTO_SOURCING.md -->
         <!-- Navy Card with Navy Logo -->
         <a href="/wings/navy" class="group relative rounded-2xl overflow-hidden border border-blue-500/30 bg-bncc-card hover:border-blue-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
           <div class="aspect-[4/3] overflow-hidden bg-slate-900">
@@ -170,6 +173,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           </div>
         </a>
 
+        <!-- SOURCE: wing Facebook page — permission pending, see PHOTO_SOURCING.md -->
         <!-- Air Card with Air Logo -->
         <a href="/wings/air" class="group relative rounded-2xl overflow-hidden border border-sky-500/30 bg-bncc-card hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
           <div class="aspect-[4/3] overflow-hidden bg-slate-900">
@@ -193,6 +197,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           </div>
         </a>
 
+        <!-- SOURCE: wing Facebook page — permission pending, see PHOTO_SOURCING.md -->
         <!-- Joint Drills Card with BNCC Crest -->
         <a href="#gallery" class="group relative rounded-2xl overflow-hidden border border-amber-500/30 bg-bncc-card hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
           <div class="aspect-[4/3] overflow-hidden bg-slate-900">
@@ -272,6 +277,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           <p class="text-xs text-slate-300 leading-relaxed">
             Foundation training covering basic military drill, weapon fundamentals, discipline, physical stamina, and corps tradition.
           </p>
+          <TodoBadge inline label="[TODO: verify before publishing]" />
         </div>
 
         <!-- B Certificate -->
@@ -284,6 +290,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           <p class="text-xs text-slate-300 leading-relaxed">
             Field craft, tactical map reading, leadership development, emergency first aid, and disaster management operations.
           </p>
+          <TodoBadge inline label="[TODO: verify before publishing]" />
         </div>
 
         <!-- C Certificate -->
@@ -296,6 +303,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           <p class="text-xs text-slate-300 leading-relaxed">
             Highest BNCC cadet certification. Senior platoon command, specialized exercises, and priority in government/defense examinations.
           </p>
+          <TodoBadge inline label="[TODO: verify before publishing]" />
         </div>
 
         <!-- Youth Exchange Programme (YEP) -->
@@ -310,6 +318,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           <p class="text-xs text-slate-300 leading-relaxed">
             Selected outstanding cadets represent Bangladesh in foreign delegation visits to 15+ partner countries annually.
           </p>
+          <TodoBadge inline label="[TODO: verify before publishing]" />
         </div>
 
       </div>

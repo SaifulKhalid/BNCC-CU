@@ -14,15 +14,24 @@ Official mobile-first, production-quality website for the **Bangladesh National 
 
 ---
 
-## Technology Stack
+## Technology Stack & Architecture
 
 - **Frontend**: Astro v5 (`output: 'server'`)
-- **Styling**: Tailwind CSS
+- **Styling**: Tailwind CSS with custom BNCC heraldic wing themes
 - **Adapter**: `@astrojs/cloudflare`
 - **Hosting**: Cloudflare Pages (`bncc-cu`)
 - **Database**: Cloudflare D1 (`bncc-cu-db` / binding `DB`)
 - **Storage**: Cloudflare R2 (`bncc-cu-media` / binding `MEDIA_BUCKET`)
 - **Language**: TypeScript
+
+### Data Architecture: D1-Driven vs. Static Code
+
+To ensure wing leadership can update operational information without code redeployments while preserving design parity, content is cleanly partitioned:
+
+| Data Layer | Storage Location | Content Handled |
+| :--- | :--- | :--- |
+| **D1 Database (`wings` table)** | Cloudflare D1 SQL | **Dynamic Officer-Editable Content**:<br>• `unit_name`, `puo_name`, `puo_contact`<br>• `role_summary`, `service_type`<br>• `parent_coverage`, `established_info`<br>• `facebook_url`, `facebook_display`, `followers_count`<br>• `notices`, `events`, `applications` |
+| **Static Code (`src/data/cuWings.ts`)** | Version-Controlled TypeScript | **Non-Editable Design Tokens & Configs**:<br>• Color themes (`accentColor`, `badgeDotClass`, etc.)<br>• Asset file paths (`coverImage`, `logoImage`)<br>• Gallery layout configurations |
 
 ---
 
@@ -36,7 +45,7 @@ This project is completely isolated from all other Cloudflare projects in the ac
 
 ---
 
-## Local Development & Setup
+## Local Development & Database Migrations
 
 ### 1. Install Dependencies
 
@@ -46,30 +55,23 @@ npm install
 
 ### 2. Local D1 Database Migrations
 
-Apply database schema and wing seed records to local Wrangler D1:
-
-```bash
-npm run d1:migrate:local
-```
-
-Alternatively, run individual migration files:
+Apply database schema, metadata extensions, and wing seed records to local Wrangler D1:
 
 ```bash
 npx wrangler d1 execute bncc-cu-db --local --file=./migrations/0000_initial_schema.sql
 npx wrangler d1 execute bncc-cu-db --local --file=./migrations/0001_seed_wings.sql
+npx wrangler d1 execute bncc-cu-db --local --file=./migrations/0002_extend_wings.sql
+npx wrangler d1 execute bncc-cu-db --local --file=./migrations/0003_seed_wing_meta.sql
 ```
 
 ### 3. Remote D1 Database Migrations (Cloudflare Production)
 
-Before deploying to Cloudflare Pages, create the remote D1 database and apply migrations:
-
 ```bash
-# Create D1 database
-npx wrangler d1 create bncc-cu-db
-
-# Apply schema & seed to production D1
+# Apply schema, extensions, and seed data to production D1
 npx wrangler d1 execute bncc-cu-db --remote --file=./migrations/0000_initial_schema.sql
 npx wrangler d1 execute bncc-cu-db --remote --file=./migrations/0001_seed_wings.sql
+npx wrangler d1 execute bncc-cu-db --remote --file=./migrations/0002_extend_wings.sql
+npx wrangler d1 execute bncc-cu-db --remote --file=./migrations/0003_seed_wing_meta.sql
 ```
 
 ### 4. Run Development Server
@@ -86,24 +88,7 @@ npm run build
 
 ---
 
-## Phase 1 MVP Scope
+## Fact Audit & Photo Sourcing Governance
 
-The following routes are active in Phase 1:
-
-- `/` — Homepage (Hero, Motto, Equal representation wing cards, Latest notices)
-- `/about` — BNCC background, CU contingent structure, parent unit hierarchy
-- `/wings/army` — Karnaphuli Regiment (D1 dynamic route)
-- `/wings/navy` — 52 BNCC Flotilla (D1 dynamic route)
-- `/wings/air` — 57 BNCC Squadron (D1 dynamic route)
-
-Any invalid wing slug (e.g. `/wings/unknown`) returns a 404 response.
-
----
-
-## Factual Accuracy Notice
-
-All unconfirmed PUO names, officer contact information, and unit badges cleanly display the placeholder badge:
-
-`[TODO: confirm with wing officer]`
-
-No official facts or officer credentials have been fabricated.
+- **Fact Audit (`AUDIT.md`)**: Tracks all checkable factual claims requiring verification from PUO/CO officers or official University/BNCC gazettes. Unverified claims display `<TodoBadge inline label="[TODO: verify before publishing]" />`.
+- **Photo Sourcing (`PHOTO_SOURCING.md`)**: Catalogs all 163 Facebook-sourced photographs with explicit permission requirements noted.

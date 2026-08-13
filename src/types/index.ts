@@ -6,6 +6,13 @@ export interface Wing {
   puo_contact?: string | null;
   badge_url?: string | null;
   description?: string | null;
+  role_summary?: string | null;
+  service_type?: string | null;
+  parent_coverage?: string | null;
+  established_info?: string | null;
+  facebook_url?: string | null;
+  facebook_display?: string | null;
+  followers_count?: string | null;
 }
 
 export interface Event {

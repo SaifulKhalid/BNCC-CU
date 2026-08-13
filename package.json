@@ -9,7 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "d1:migrate:local": "wrangler d1 execute bncc-cu-db --local --file=./migrations/0000_initial_schema.sql && wrangler d1 execute bncc-cu-db --local --file=./migrations/0001_seed_wings.sql"
+    "d1:migrate:local": "wrangler d1 execute bncc-cu-db --local --file=./migrations/0000_initial_schema.sql && wrangler d1 execute bncc-cu-db --local --file=./migrations/0001_seed_wings.sql && wrangler d1 execute bncc-cu-db --local --file=./migrations/0002_extend_wings.sql && wrangler d1 execute bncc-cu-db --local --file=./migrations/0003_seed_wing_meta.sql"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.0.0",

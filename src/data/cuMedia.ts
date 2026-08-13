@@ -23,7 +23,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/767674492_1591147979716852_3938133851416900865_n.jpg',
     location: 'CU Central Playground',
-    description: 'Army Wing cadets of the University of Chittagong lined up for morning parade inspection and tactical drill briefing under the Karnaphuli Regiment.',
+    description: '[TODO: verify before publishing] Army Wing cadets of the University of Chittagong lined up for morning parade inspection and tactical drill briefing under the Karnaphuli Regiment.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army',
     featured: true
@@ -36,7 +36,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/766748139_1591147383050245_7024844981139690277_n.jpg',
     location: 'Central Field, University of Chittagong',
-    description: 'Cadets practicing precision foot drills and synchronized marching commands to build unyielding camaraderie and discipline.',
+    description: '[TODO: verify before publishing] Cadets practicing precision foot drills and synchronized marching commands to build unyielding camaraderie and discipline.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army'
   },
@@ -48,7 +48,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Ceremonial & Drill',
     imageSrc: '/images/ARMY/765059674_1591147559716894_404488555961587123_n.jpg',
     location: 'CU Contingent Ceremonial Ground',
-    description: 'Ceremonial Guard of Honour rehearsal delivered during CU convocations, Independence Day, and official vice-chancellor reviews.',
+    description: '[TODO: verify before publishing] Ceremonial Guard of Honour rehearsal delivered during CU convocations, Independence Day, and official vice-chancellor reviews.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army',
     featured: true
@@ -61,7 +61,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/769703186_1593597202805263_7868192054640768701_n.jpg',
     location: 'Hathazari Tactical March Route',
-    description: 'Field navigation, obstacle courses, and hill marches designed for tactical resilience and physical fitness conditioning.',
+    description: '[TODO: verify before publishing] Field navigation, obstacle courses, and hill marches designed for tactical resilience and physical fitness conditioning.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army'
   },
@@ -73,7 +73,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/598964242_1362199942611658_3437024808575370092_n.jpg',
     location: 'CU Central Playground',
-    description: 'Cadets assembling on the parade ground to participate in physical conditioning, squad drill, and command training.',
+    description: '[TODO: verify before publishing] Cadets assembling on the parade ground to participate in physical conditioning, squad drill, and command training.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army'
   },
@@ -85,7 +85,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/616807252_1393709009460751_1960196206950277879_n.jpg',
     location: 'Karnaphuli Regiment Field Area',
-    description: 'Senior platoon cadets guiding recruits through military traditions, map reading fundamentals, and tactical team cohesion.',
+    description: '[TODO: verify before publishing] Senior platoon cadets guiding recruits through military traditions, map reading fundamentals, and tactical team cohesion.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army'
   },
@@ -97,7 +97,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/600237000_1362200342611618_6301304701074802984_n.jpg',
     location: 'CU Parade Ground',
-    description: 'Army Wing platoons exhibiting sharp turnout and synchronized parade movements reflecting the BNCC core motto "Knowledge & Discipline".',
+    description: '[TODO: verify before publishing] Army Wing platoons exhibiting sharp turnout and synchronized parade movements reflecting the BNCC core motto "Knowledge & Discipline".',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army'
   },
@@ -109,7 +109,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/641386295_1424060019758983_6951151048835738298_n.jpg',
     location: 'CU Central Field',
-    description: 'Cadet platoon executing precision drill maneuvers during annual contingent preparations.',
+    description: '[TODO: verify before publishing] Cadet platoon executing precision drill maneuvers during annual contingent preparations.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army'
   },
@@ -121,7 +121,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Army Wing',
     imageSrc: '/images/ARMY/640621913_1424059519759033_8548915899515977886_n.jpg',
     location: 'CU Parade Arena',
-    description: 'Army cadets standing in salute during ceremonial corps inspection and national flag presentation.',
+    description: '[TODO: verify before publishing] Army cadets standing in salute during ceremonial corps inspection and national flag presentation.',
     sourceCredit: 'BNCC CU Army Wing Archive',
     wingTag: 'army'
   },
@@ -135,7 +135,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Naval Wing',
     imageSrc: '/images/NAVAL/540761115_1271832504953789_9207567583756287727_n.jpg',
     location: 'CU Contingent Grounds',
-    description: 'Cadets of the BNCC Naval Wing University of Chittagong assembled in crisp naval uniforms under 52 BNCC Flotilla Chattogram.',
+    description: '[TODO: verify before publishing] Cadets of the BNCC Naval Wing University of Chittagong assembled in crisp naval uniforms under 52 BNCC Flotilla Chattogram.',
     sourceCredit: 'BNCC CU Naval Wing Archive',
     wingTag: 'navy',
     featured: true
@@ -148,7 +148,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Naval Wing',
     imageSrc: '/images/NAVAL/499958914_1187501030053604_1492070854264449750_n.jpg',
     location: 'CU Central Playground',
-    description: 'CU Naval Wing cadets marching in unison, executing naval drill commands and showcasing naval ceremonial excellence.',
+    description: '[TODO: verify before publishing] CU Naval Wing cadets marching in unison, executing naval drill commands and showcasing naval ceremonial excellence.',
     sourceCredit: 'BNCC CU Naval Wing Archive',
     wingTag: 'navy'
   },
@@ -160,7 +160,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Ceremonial & Drill',
     imageSrc: '/images/NAVAL/500034941_1187501066720267_5180083269497031672_n.jpg',
     location: 'CU Ceremonial Arena',
-    description: 'Naval cadets standing in formal salute during dignitary inspection and ceremonial national day celebrations.',
+    description: '[TODO: verify before publishing] Naval cadets standing in formal salute during dignitary inspection and ceremonial national day celebrations.',
     sourceCredit: 'BNCC CU Naval Wing Archive',
     wingTag: 'navy'
   },
@@ -172,7 +172,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Naval Wing',
     imageSrc: '/images/NAVAL/518390506_1233624675441239_2163754421908215878_n.jpg',
     location: 'Chattogram Coastal Domain',
-    description: 'Naval Wing cadets learning semaphore signaling, boat handling basics, knot tying, and emergency maritime relief protocols.',
+    description: '[TODO: verify before publishing] Naval Wing cadets learning semaphore signaling, boat handling basics, knot tying, and emergency maritime relief protocols.',
     sourceCredit: 'BNCC CU Naval Wing Archive',
     wingTag: 'navy'
   },
@@ -184,7 +184,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Naval Wing',
     imageSrc: '/images/NAVAL/495092735_1187502873386753_5734465002811961341_n.jpg',
     location: 'CU Contingent Assembly',
-    description: 'Naval wing contingent taking leadership roles in maintaining campus protocol, civic safety, and university convocations.',
+    description: '[TODO: verify before publishing] Naval wing contingent taking leadership roles in maintaining campus protocol, civic safety, and university convocations.',
     sourceCredit: 'BNCC CU Naval Wing Archive',
     wingTag: 'navy'
   },
@@ -196,7 +196,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Naval Wing',
     imageSrc: '/images/NAVAL/496826259_1187539646716409_133695434530528574_n.jpg',
     location: 'CU Central Grounds',
-    description: 'Naval cadets undergoing uniform inspection and protocol briefing before state and university events.',
+    description: '[TODO: verify before publishing] Naval cadets undergoing uniform inspection and protocol briefing before state and university events.',
     sourceCredit: 'BNCC CU Naval Wing Archive',
     wingTag: 'navy'
   },
@@ -208,7 +208,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Naval Wing',
     imageSrc: '/images/NAVAL/518255466_1233624725441234_5432848631046762534_n.jpg',
     location: '52 Flotilla Maritime Center',
-    description: 'Cadets participating in coastal boat pulling, semaphore visual communication, and maritime navigation procedures.',
+    description: '[TODO: verify before publishing] Cadets participating in coastal boat pulling, semaphore visual communication, and maritime navigation procedures.',
     sourceCredit: 'BNCC CU Naval Wing Archive',
     wingTag: 'navy'
   },
@@ -222,7 +222,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Air Wing',
     imageSrc: '/images/AIR/563457544_795404739964887_6579338810834273875_n.jpg',
     location: 'CU Campus Assembly Grounds',
-    description: 'Air Wing cadets of the University of Chittagong standing proud in sky-blue uniform affiliated under 57 BNCC Squadron Chattogram.',
+    description: '[TODO: verify before publishing] Air Wing cadets of the University of Chittagong standing proud in sky-blue uniform affiliated under 57 BNCC Squadron Chattogram.',
     sourceCredit: 'BNCC CU Air Wing Archive',
     wingTag: 'air',
     featured: true
@@ -235,7 +235,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Air Wing',
     imageSrc: '/images/AIR/556872069_786250737546954_8986725013570442762_n.jpg',
     location: 'CU Central Playground',
-    description: 'Squadron drill practice reinforcing aerial coordination, squad discipline, and flight line formation procedures.',
+    description: '[TODO: verify before publishing] Squadron drill practice reinforcing aerial coordination, squad discipline, and flight line formation procedures.',
     sourceCredit: 'BNCC CU Air Wing Archive',
     wingTag: 'air'
   },
@@ -247,7 +247,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Air Wing',
     imageSrc: '/images/AIR/569169109_804851495686878_102513802847162010_n.jpg',
     location: 'CU Parade Ground',
-    description: 'Air cadets presenting disciplined squad maneuvers and aeromodelling demonstrations during campus festivals.',
+    description: '[TODO: verify before publishing] Air cadets presenting disciplined squad maneuvers and aeromodelling demonstrations during campus festivals.',
     sourceCredit: 'BNCC CU Air Wing Archive',
     wingTag: 'air'
   },
@@ -259,7 +259,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Air Wing',
     imageSrc: '/images/AIR/571179572_804851219020239_1728953729260493034_n.jpg',
     location: '57 BNCC Squadron Training Hall',
-    description: 'Air Wing recruits receiving instruction on aerodynamics, aircraft recognition, meteorology, and aerial communication.',
+    description: '[TODO: verify before publishing] Air Wing recruits receiving instruction on aerodynamics, aircraft recognition, meteorology, and aerial communication.',
     sourceCredit: 'BNCC CU Air Wing Archive',
     wingTag: 'air'
   },
@@ -271,7 +271,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Ceremonial & Drill',
     imageSrc: '/images/AIR/571221156_804851849020176_627754038531884836_n.jpg',
     location: 'CU Central Arena',
-    description: 'Air Wing cadets receiving honours and participating in ceremonial pass-out parades at the University of Chittagong.',
+    description: '[TODO: verify before publishing] Air Wing cadets receiving honours and participating in ceremonial pass-out parades at the University of Chittagong.',
     sourceCredit: 'BNCC CU Air Wing Archive',
     wingTag: 'air'
   },
@@ -283,7 +283,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Air Wing',
     imageSrc: '/images/AIR/546404255_766361886202506_1284742876871235334_n.jpg',
     location: 'CU Central Ground',
-    description: 'Cadets executing squad drills with high standard of aerial discipline and sharp presentation.',
+    description: '[TODO: verify before publishing] Cadets executing squad drills with high standard of aerial discipline and sharp presentation.',
     sourceCredit: 'BNCC CU Air Wing Archive',
     wingTag: 'air'
   },
@@ -297,7 +297,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Joint Drills',
     imageSrc: '/images/COMBINED/769309488_1570782018392168_5872692205127787660_n.jpg',
     location: 'CU Central Playground',
-    description: 'All three wings — Army (Karnaphuli Regiment), Navy (52 Flotilla), and Air (57 Squadron) — standing united in tri-service solidarity at CU.',
+    description: '[TODO: verify before publishing] All three wings — Army (Karnaphuli Regiment), Navy (52 Flotilla), and Air (57 Squadron) — standing united in tri-service solidarity at CU.',
     sourceCredit: 'BNCC CU Contingent Archive',
     wingTag: 'tri-wing',
     featured: true
@@ -310,7 +310,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Joint Drills',
     imageSrc: '/images/COMBINED/767674492_1591147979716852_3938133851416900865_n.jpg',
     location: 'BNCC Regional Training Camp Grounds',
-    description: 'CU cadets from all wings taking part in multi-day regional training camps featuring firing practice, obstacle races, and survival drills.',
+    description: '[TODO: verify before publishing] CU cadets from all wings taking part in multi-day regional training camps featuring firing practice, obstacle races, and survival drills.',
     sourceCredit: 'BNCC CU Contingent Archive',
     wingTag: 'tri-wing'
   },
@@ -322,7 +322,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Ceremonial & Drill',
     imageSrc: '/images/COMBINED/768604171_1570781875058849_5689067937339623361_n.jpg',
     location: 'CU Administrative Arena',
-    description: 'Unified BNCC CU Contingent presenting Guard of Honour to the Chancellor and visiting national dignitaries during university convocation.',
+    description: '[TODO: verify before publishing] Unified BNCC CU Contingent presenting Guard of Honour to the Chancellor and visiting national dignitaries during university convocation.',
     sourceCredit: 'BNCC CU Contingent Archive',
     wingTag: 'tri-wing',
     featured: true
@@ -335,7 +335,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Joint Drills',
     imageSrc: '/images/COMBINED/543423603_761776436661051_5149465608256414890_n.jpg',
     location: 'Chittagong University Campus',
-    description: 'Cadets participating in social welfare initiatives, voluntary blood donation, flood relief logistics, and community campaigns.',
+    description: '[TODO: verify before publishing] Cadets participating in social welfare initiatives, voluntary blood donation, flood relief logistics, and community campaigns.',
     sourceCredit: 'BNCC CU Contingent Archive',
     wingTag: 'tri-wing'
   },
@@ -347,7 +347,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Joint Drills',
     imageSrc: '/images/COMBINED/520408274_1233624618774578_5675276310213501222_n.jpg',
     location: 'CU Parade Ground',
-    description: 'Platoons from all three wings marching together demonstrating tri-service unity and strength.',
+    description: '[TODO: verify before publishing] Platoons from all three wings marching together demonstrating tri-service unity and strength.',
     sourceCredit: 'BNCC CU Contingent Archive',
     wingTag: 'tri-wing'
   },
@@ -359,7 +359,7 @@ export const CU_PHOTOS: CuPhoto[] = [
     categoryLabel: 'Joint Drills',
     imageSrc: '/images/COMBINED/769375226_1570782115058825_328274570065574098_n.jpg',
     location: 'Contingent Parade Ground',
-    description: 'Combined battalion assembly celebrating corps anniversaries and contingent achievements.',
+    description: '[TODO: verify before publishing] Combined battalion assembly celebrating corps anniversaries and contingent achievements.',
     sourceCredit: 'BNCC CU Contingent Archive',
     wingTag: 'tri-wing'
   }

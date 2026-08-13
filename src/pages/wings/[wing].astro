@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import TodoBadge from '../../components/TodoBadge.astro';
 import { getWingBySlug, getEventsByWing, getNoticesByWing } from '../../lib/db';
-import { CU_WINGS_DATA } from '../../data/cuWings';
+import { CU_WINGS_STATIC } from '../../data/cuWings';
 import { getPhotosByWing } from '../../data/cuMedia';
 
 const { wing: wingSlug } = Astro.params;
@@ -19,7 +19,7 @@ if (!wing) {
   });
 }
 
-const official = CU_WINGS_DATA[wing.id as keyof typeof CU_WINGS_DATA] || CU_WINGS_DATA.army;
+const staticConfig = CU_WINGS_STATIC[wing.id as keyof typeof CU_WINGS_STATIC] || CU_WINGS_STATIC.army;
 const wingPhotos = getPhotosByWing(wing.id as any);
 
 // Fetch events and notices for this wing from D1
@@ -63,16 +63,17 @@ const wingThemes = {
 const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
 ---
 
-<Layout title={`${wing.name} Wing (${official.parentUnit}) — BNCC CU`}>
+<Layout title={`${wing.name} Wing (${wing.unit_name}) — BNCC CU`}>
   
   <!-- Wing Banner Header with Real Cover Photo Background & Wing Logo -->
   <section class="relative overflow-hidden py-16 sm:py-24 border-b border-bncc-border/80 bg-bncc-dark">
     
+    <!-- SOURCE: wing Facebook page — permission pending, see PHOTO_SOURCING.md -->
     <!-- Background Image with Dark Vignette -->
     <div class="absolute inset-0 z-0">
       <img 
-        src={official.coverImage} 
-        alt={official.name}
+        src={staticConfig.coverImage} 
+        alt={wing.name}
         fetchpriority="high"
         class="w-full h-full object-cover opacity-20 filter blur-[1px] scale-105" 
       />
@@ -91,13 +92,13 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
             <span>{wing.name} Wing · University of Chittagong</span>
           </div>
           <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-100 tracking-tight flex items-center gap-3">
-            <span>{official.parentUnit}</span>
+            <span>{wing.unit_name}</span>
           </h1>
           <p class="text-base font-semibold text-bncc-gold">
-            University of Chittagong Unit · {official.establishedInfo}
+            University of Chittagong Unit {wing.established_info && `· ${wing.established_info}`}
           </p>
           <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
-            {official.roleSummary}
+            {wing.role_summary || wing.description || ''}
           </p>
         </div>
 
@@ -105,8 +106,8 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
         <div class="shrink-0 flex items-center gap-4">
           <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white/20 shadow-2xl bg-bncc-dark/95 p-1 group">
             <img 
-              src={official.logoImage} 
-              alt={`${official.name} Crest`}
+              src={staticConfig.logoImage} 
+              alt={`${wing.name} Crest`}
               class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" 
             />
           </div>
@@ -127,42 +128,46 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
       <div class="lg:col-span-2 space-y-6">
         <div class="p-6 sm:p-8 rounded-2xl bg-bncc-card border border-bncc-border/80 space-y-5">
           <h2 class="font-display text-xl font-bold text-slate-100 flex items-center gap-2.5">
-            <img src={official.logoImage} alt="" class="w-6 h-6 rounded-full object-cover inline-block" />
+            <img src={staticConfig.logoImage} alt="" class="w-6 h-6 rounded-full object-cover inline-block" />
             <span>Wing Scope & Training Profile</span>
           </h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="p-4 rounded-xl bg-bncc-surface border border-bncc-border/60">
               <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block mb-1">Coverage Scope</span>
-              <p class="text-xs sm:text-sm text-slate-200 font-medium">{official.parentCoverage}</p>
+              <p class="text-xs sm:text-sm text-slate-200 font-medium">{wing.parent_coverage || 'Chittagong Region'}</p>
             </div>
             <div class="p-4 rounded-xl bg-bncc-surface border border-bncc-border/60">
               <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block mb-1">Service Specialization</span>
-              <p class="text-xs sm:text-sm text-slate-200 font-medium">{official.serviceType}</p>
+              <p class="text-xs sm:text-sm text-slate-200 font-medium">{wing.service_type || 'Military Operations & Cadet Training'}</p>
             </div>
           </div>
 
           <p class="text-slate-300 text-sm leading-relaxed">
-            {wing.description || `${official.name} cadets at the University of Chittagong train on the Central Playground, participate in regional camps, and represent the CU contingent in national defense reviews.`}
+            {wing.description || `${wing.name} cadets at the University of Chittagong train on the Central Playground, participate in regional camps, and represent the CU contingent in national defense reviews.`}
           </p>
 
           <!-- Official Facebook Portal Box -->
-          <div class="p-4 rounded-xl bg-bncc-surface border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="text-xs font-semibold text-bncc-gold uppercase block">Official Wing Facebook Community</span>
-              <p class="text-xs text-slate-400">Connect with active cadets, alumni, and regular CU training updates.</p>
+          {wing.facebook_url && (
+            <div class="p-4 rounded-xl bg-bncc-surface border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-semibold text-bncc-gold uppercase block">Official Wing Facebook Community</span>
+                <p class="text-xs text-slate-400">Connect with active cadets, alumni, and regular CU training updates.</p>
+              </div>
+              <a 
+                href={wing.facebook_url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-xl bg-bncc-card hover:bg-slate-800 border border-bncc-border text-xs font-bold text-slate-100 flex items-center gap-2 transition-all shadow-md shrink-0"
+              >
+                <svg class="w-4 h-4 fill-current text-blue-400 shrink-0" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span>Visit Official Page</span>
+                {wing.followers_count && (
+                  <span class="px-2 py-0.5 rounded-full bg-slate-900 text-[10px] text-amber-300 font-bold">{wing.followers_count}</span>
+                )}
+              </a>
             </div>
-            <a 
-              href={official.facebookUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="px-4 py-2.5 rounded-xl bg-bncc-card hover:bg-slate-800 border border-bncc-border text-xs font-bold text-slate-100 flex items-center gap-2 transition-all shadow-md shrink-0"
-            >
-              <svg class="w-4 h-4 fill-current text-blue-400 shrink-0" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              <span>Visit Official Page</span>
-              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-[10px] text-amber-300 font-bold">{official.followersCount}</span>
-            </a>
-          </div>
+          )}
         </div>
       </div>
 
@@ -170,7 +175,7 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
       <div class="space-y-6">
         <div class={`p-6 rounded-2xl bg-bncc-card border ${theme.borderAccent} space-y-4`}>
           <div class="flex items-center gap-3 border-b border-bncc-border/60 pb-3">
-            <img src={official.logoImage} alt="" class="w-8 h-8 rounded-full object-cover" />
+            <img src={staticConfig.logoImage} alt="" class="w-8 h-8 rounded-full object-cover" />
             <h3 class="font-display font-bold text-lg text-slate-100">
               Platoon Leadership
             </h3>
@@ -223,7 +228,8 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {official.galleryImages.map((img, idx) => (
+        {staticConfig.galleryImages.map((img, idx) => (
+          <!-- SOURCE: wing Facebook page — permission pending, see PHOTO_SOURCING.md -->
           <div 
             class="wing-photo-item group relative rounded-2xl bg-bncc-card border border-bncc-border/80 overflow-hidden hover:border-bncc-gold/60 transition-all duration-300 cursor-pointer shadow-lg"
             data-src={img.src}
