@@ -10,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "bncc-cu-db",
-      "database_id": "local-bncc-cu-db"
+      "database_id": "241c494a-dd49-4695-ad60-86636246862f"
     }
   ],
   "r2_buckets": [
