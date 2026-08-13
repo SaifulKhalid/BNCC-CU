@@ -1,0 +1,249 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WingCard from '../components/WingCard.astro';
+import CuInteractiveGallery from '../components/CuInteractiveGallery.astro';
+import CuCadetCulture from '../components/CuCadetCulture.astro';
+import { getAllWings, getLatestNotices } from '../lib/db';
+import type { Notice } from '../types';
+
+// Access Cloudflare D1 Database binding from Astro runtime locals
+const db = Astro.locals.runtime?.env?.DB;
+
+// Query D1 for wings and latest notices
+const wings = await getAllWings(db);
+const latestNotices: Notice[] = await getLatestNotices(db, 3);
+---
+
+<Layout title="BNCC CU — Bangladesh National Cadet Corps | University of Chittagong">
+  
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-bncc-dark via-bncc-surface to-bncc-dark py-16 lg:py-24 border-b border-bncc-border/60">
+    
+    <!-- Decorative Grid Background & Glows -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      
+      <!-- BNCC Official Emblem in Hero -->
+      <div class="flex justify-center mb-6">
+        <div class="relative group">
+          <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-red-600 via-bncc-gold to-sky-500 opacity-60 blur-md group-hover:opacity-80 transition duration-500"></div>
+          <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-bncc-dark p-2 border-2 border-bncc-gold/40 shadow-2xl flex items-center justify-center">
+            <img 
+              src="/images/bncc-logo.png" 
+              alt="Bangladesh National Cadet Corps Crest" 
+              class="w-full h-full object-contain drop-shadow" 
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Contingent Badge Tag with Tri-wing colors & CU location -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-bncc-card border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-4 shadow-md">
+        <div class="flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-army-accent" title="Army Wing (Red)"></span>
+          <span class="w-2 h-2 rounded-full bg-navy-accent" title="Navy Wing (Navy Blue)"></span>
+          <span class="w-2 h-2 rounded-full bg-air-accent" title="Air Wing (Sky Blue)"></span>
+        </div>
+        <span>Bangladesh National Cadet Corps · University of Chittagong</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-100 tracking-tight leading-tight max-w-4xl mx-auto">
+        One Platform. <br class="hidden sm:inline" />
+        <span class="bg-gradient-to-r from-red-400 via-amber-300 to-sky-400 bg-clip-text text-transparent">
+          Three Proud Wings.
+        </span>
+      </h1>
+
+      <!-- Motto Display -->
+      <div class="mt-6 inline-block py-2.5 px-6 rounded-xl bg-bncc-card/90 border border-bncc-border/80 shadow-lg">
+        <p class="font-display text-lg sm:text-2xl font-bold tracking-widest text-bncc-gold">
+          KNOWLEDGE & DISCIPLINE
+        </p>
+        <p class="text-xs sm:text-sm font-semibold tracking-wider text-slate-300 uppercase mt-0.5">
+          The Volunteers · University of Chittagong Contingent
+        </p>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="mt-6 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Official unified digital home representing the Army (Karnaphuli Regiment), Navy (52 Flotilla), and Air (57 Squadron) wings of the BNCC CU Contingent in the scenic hills of Hathazari.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a 
+          href="#wings" 
+          class="px-6 py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-500 to-amber-600 text-bncc-dark hover:from-amber-400 hover:to-amber-500 shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2 font-bold"
+        >
+          <span>Explore Wings</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <a 
+          href="#gallery" 
+          class="px-6 py-3.5 rounded-xl text-sm font-semibold bg-bncc-card hover:bg-bncc-surface text-slate-200 border border-amber-500/30 transition-all flex items-center gap-2"
+        >
+          <span>📸 CU Moments Gallery</span>
+        </a>
+        <a 
+          href="/about" 
+          class="px-6 py-3.5 rounded-xl text-sm font-semibold bg-bncc-card hover:bg-bncc-surface text-slate-200 border border-bncc-border transition-all"
+        >
+          About BNCC CU
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Wing Cards Section -->
+  <section id="wings" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <h2 class="text-xs font-semibold text-bncc-gold uppercase tracking-widest">Contingent Wings</h2>
+      <p class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-100">
+        Equal Representation Across All Wings
+      </p>
+      <p class="mt-4 text-slate-400 text-sm sm:text-base">
+        Direct connection to each wing’s parent regiment, flotilla, and squadron supporting the University of Chittagong.
+      </p>
+    </div>
+
+    <!-- 3 Wing Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      {wings.map(wing => (
+        <WingCard wing={wing} />
+      ))}
+    </div>
+
+  </section>
+
+  <!-- Interactive CU & BNCC Visual Gallery with Randomizer & Lightbox -->
+  <CuInteractiveGallery />
+
+  <!-- CU Campus Life & Cadet Culture Interactive Component -->
+  <CuCadetCulture />
+
+  <!-- Standard BNCC Training & Certification Section -->
+  <section class="py-16 bg-bncc-surface/40 border-t border-bncc-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-semibold text-bncc-gold uppercase tracking-widest">Cadet Curriculum</span>
+        <h2 class="font-display text-3xl font-bold text-slate-100 mt-1">
+          Progressive 3-Year Training Framework
+        </h2>
+        <p class="mt-3 text-slate-400 text-sm">
+          BNCC cadets at CU undergo structured military, leadership, and adventure training leading to national certification.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        
+        <!-- A Certificate -->
+        <div class="p-6 rounded-2xl bg-bncc-card border border-bncc-border space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
+            01
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-100">A Certificate</h3>
+          <span class="text-xs font-medium text-amber-400 block">Basic Level · Year 1</span>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Foundation training covering basic military drill, weapon fundamentals, discipline, physical stamina, and corps tradition.
+          </p>
+        </div>
+
+        <!-- B Certificate -->
+        <div class="p-6 rounded-2xl bg-bncc-card border border-bncc-border space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
+            02
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-100">B Certificate</h3>
+          <span class="text-xs font-medium text-amber-400 block">Intermediate Level · Year 2</span>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Field craft, tactical map reading, leadership development, emergency first aid, and disaster management operations.
+          </p>
+        </div>
+
+        <!-- C Certificate -->
+        <div class="p-6 rounded-2xl bg-bncc-card border border-bncc-border space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
+            03
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-100">C Certificate</h3>
+          <span class="text-xs font-medium text-amber-400 block">Advanced Level · Year 3</span>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Highest BNCC cadet certification. Senior platoon command, specialized exercises, and priority in government/defense examinations.
+          </p>
+        </div>
+
+        <!-- Youth Exchange Programme (YEP) -->
+        <div class="p-6 rounded-2xl bg-bncc-card border border-bncc-border space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold text-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-100">Youth Exchange (YEP)</h3>
+          <span class="text-xs font-medium text-sky-400 block">International Programme</span>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Selected outstanding cadets represent Bangladesh in foreign delegation visits to 15+ partner countries annually.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Latest Notices Section -->
+  <section class="py-16 bg-bncc-surface/50 border-t border-bncc-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-bncc-border/60 gap-4">
+        <div>
+          <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Official Updates</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-100 mt-1">Latest Notices</h2>
+        </div>
+      </div>
+
+      <!-- Notice List or Empty State -->
+      {latestNotices.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {latestNotices.map((notice) => (
+            <div class="p-6 rounded-xl bg-bncc-card border border-bncc-border flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                  <span>{new Date(notice.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                  {notice.pinned === 1 && (
+                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-semibold text-[10px]">PINNED</span>
+                  )}
+                </div>
+                <h3 class="font-bold text-slate-100 text-base mb-2">{notice.title}</h3>
+                <p class="text-slate-300 text-sm line-clamp-3">{notice.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <!-- Empty State (No Notice Fabrication) -->
+        <div class="rounded-2xl bg-bncc-card border border-bncc-border/80 p-8 text-center max-w-xl mx-auto">
+          <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-slate-200 text-lg">No Active Notices</h3>
+          <p class="text-slate-400 text-sm mt-2">
+            There are currently no published notices in the database. New official announcements published by wing officers will appear here automatically.
+          </p>
+        </div>
+      )}
+
+    </div>
+  </section>
+
+</Layout>

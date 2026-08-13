@@ -1,0 +1,26 @@
+{
+  "name": "bncc-cu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "d1:migrate:local": "wrangler d1 execute bncc-cu-db --local --file=./migrations/0000_initial_schema.sql && wrangler d1 execute bncc-cu-db --local --file=./migrations/0001_seed_wings.sql"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.0.0",
+    "@astrojs/tailwind": "^6.0.0",
+    "astro": "^5.0.0",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250204.0",
+    "@types/node": "^26.2.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.59.2"
+  }
+}

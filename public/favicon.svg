@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Outer Ring with Red border -->
+  <circle cx="50" cy="50" r="48" fill="#111827" stroke="#DE1D2C" stroke-width="3" />
+  <!-- Inner Yellow Disc -->
+  <circle cx="50" cy="50" r="37" fill="#FFDF00" />
+  <!-- Central Tri-Color Pyramid -->
+  <!-- Top Red Triangle (Army) -->
+  <polygon points="50,22 32,49 68,49" fill="#DE1D2C" />
+  <!-- Bottom-Left Navy Polygon (Navy) -->
+  <polygon points="50,49 32,49 20,68 50,68" fill="#1D2B6C" />
+  <!-- Bottom-Right Sky Blue Polygon (Air Force) -->
+  <polygon points="50,49 68,49 80,68 50,68" fill="#00A3E0" />
+  <!-- Stars in the outer ring -->
+  <polygon points="15,48 16.5,52 21,52 17.5,54.5 19,59 15,56 11,59 12.5,54.5 9,52 13.5,52" fill="#FFDF00" />
+  <polygon points="85,48 86.5,52 91,52 87.5,54.5 89,59 85,56 81,59 82.5,54.5 79,52 83.5,52" fill="#FFDF00" />
+</svg>

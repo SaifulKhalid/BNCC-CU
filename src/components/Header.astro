@@ -1,0 +1,168 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-bncc-dark/95 backdrop-blur-md border-b border-bncc-border/80">
+  <!-- Authentic BNCC Tri-Color Accent Line (Army Red, Navy Blue, Air Sky Blue) -->
+  <div class="h-1 w-full grid grid-cols-3">
+    <div class="bg-army-base"></div>
+    <div class="bg-navy-base"></div>
+    <div class="bg-air-base"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      
+      <!-- Brand & Actual BNCC Emblem -->
+      <a href="/" class="flex items-center gap-3.5 group focus:outline-none focus:ring-2 focus:ring-bncc-gold rounded-lg p-1">
+        <div class="w-12 h-12 rounded-full p-0.5 shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center">
+          <img 
+            src="/images/bncc-logo.png" 
+            alt="BNCC Official Logo" 
+            class="w-full h-full object-contain rounded-full drop-shadow" 
+          />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl text-slate-100 tracking-wide group-hover:text-bncc-gold transition-colors">
+            BNCC <span class="text-bncc-gold">CU</span>
+          </span>
+          <span class="text-[10px] sm:text-xs text-slate-400 font-medium tracking-wider uppercase">
+            University of Chittagong
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main Navigation">
+        <a 
+          href="/" 
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${currentPath === '/' ? 'text-bncc-gold bg-bncc-surface border border-bncc-gold/30' : 'text-slate-300 hover:text-white hover:bg-bncc-surface/60'}`}
+        >
+          Home
+        </a>
+        <a 
+          href="/#gallery" 
+          class="px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-bncc-surface/60 transition-colors flex items-center gap-1"
+        >
+          <span>📸 CU Moments</span>
+        </a>
+        <a 
+          href="/about" 
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${currentPath === '/about' ? 'text-bncc-gold bg-bncc-surface border border-bncc-gold/30' : 'text-slate-300 hover:text-white hover:bg-bncc-surface/60'}`}
+        >
+          About BNCC CU
+        </a>
+
+        <div class="h-4 w-px bg-slate-800 mx-1"></div>
+
+        <!-- Wings Dropdown / Quick Links with Flag-Derived Authentic Colors -->
+        <a 
+          href="/wings/army" 
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 ${currentPath === '/wings/army' ? 'text-red-400 bg-red-950/40 border border-red-500/40' : 'text-slate-300 hover:text-red-400 hover:bg-red-950/20'}`}
+        >
+          <span class="w-2 h-2 rounded-full bg-army-accent"></span>
+          Army Wing
+        </a>
+        <a 
+          href="/wings/navy" 
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 ${currentPath === '/wings/navy' ? 'text-blue-400 bg-blue-950/40 border border-blue-500/40' : 'text-slate-300 hover:text-blue-400 hover:bg-blue-950/20'}`}
+        >
+          <span class="w-2 h-2 rounded-full bg-navy-accent"></span>
+          Navy Wing
+        </a>
+        <a 
+          href="/wings/air" 
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 ${currentPath === '/wings/air' ? 'text-sky-400 bg-sky-950/40 border border-sky-500/40' : 'text-slate-300 hover:text-sky-400 hover:bg-sky-950/20'}`}
+        >
+          <span class="w-2 h-2 rounded-full bg-air-accent"></span>
+          Air Wing
+        </a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden flex items-center">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-bncc-surface focus:outline-none focus:ring-2 focus:ring-bncc-gold"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="h-6 w-6 menu-icon-open" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg class="h-6 w-6 menu-icon-close hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile navigation drawer -->
+  <div class="md:hidden hidden border-t border-bncc-border/60 bg-bncc-surface/95" id="mobile-menu">
+    <div class="px-4 pt-3 pb-4 space-y-1">
+      <a 
+        href="/" 
+        class={`block px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/' ? 'text-bncc-gold bg-bncc-dark' : 'text-slate-300 hover:text-white hover:bg-bncc-dark/50'}`}
+      >
+        Home
+      </a>
+      <a 
+        href="/#gallery" 
+        class="block px-3 py-2.5 rounded-md text-base font-medium text-amber-300 hover:bg-bncc-dark/50"
+      >
+        📸 CU Moments Gallery
+      </a>
+      <a 
+        href="/about" 
+        class={`block px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/about' ? 'text-bncc-gold bg-bncc-dark' : 'text-slate-300 hover:text-white hover:bg-bncc-dark/50'}`}
+      >
+        About BNCC CU
+      </a>
+
+      <div class="pt-2 pb-1 border-t border-bncc-border/40">
+        <span class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Wing Pages</span>
+      </div>
+
+      <a 
+        href="/wings/army" 
+        class={`flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/army' ? 'text-red-400 bg-red-950/40' : 'text-slate-300 hover:text-red-400 hover:bg-bncc-dark/50'}`}
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-army-accent"></span>
+        Army Wing (Karnaphuli Regiment)
+      </a>
+      <a 
+        href="/wings/navy" 
+        class={`flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/navy' ? 'text-blue-400 bg-blue-950/40' : 'text-slate-300 hover:text-blue-400 hover:bg-bncc-dark/50'}`}
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-navy-accent"></span>
+        Navy Wing (52 BNCC Flotilla)
+      </a>
+      <a 
+        href="/wings/air" 
+        class={`flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/air' ? 'text-sky-400 bg-sky-950/40' : 'text-slate-300 hover:text-sky-400 hover:bg-bncc-dark/50'}`}
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-air-accent"></span>
+        Air Wing (57 BNCC Squadron)
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = btn?.querySelector('.menu-icon-open');
+  const closeIcon = btn?.querySelector('.menu-icon-close');
+
+  btn?.addEventListener('click', () => {
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', (!isExpanded).toString());
+    menu?.classList.toggle('hidden');
+    openIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+  });
+</script>

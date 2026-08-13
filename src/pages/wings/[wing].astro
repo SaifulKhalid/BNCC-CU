@@ -1,0 +1,262 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TodoBadge from '../../components/TodoBadge.astro';
+import { getWingBySlug, getEventsByWing, getNoticesByWing } from '../../lib/db';
+import { CU_WINGS_DATA } from '../../data/cuWings';
+
+const { wing: wingSlug } = Astro.params;
+const db = Astro.locals.runtime?.env?.DB;
+
+// Fetch wing data directly from Cloudflare D1
+const wing = await getWingBySlug(db, wingSlug);
+
+// Invalid wing slug returns a 404 response
+if (!wing) {
+  return new Response(null, {
+    status: 404,
+    statusText: 'Not Found',
+  });
+}
+
+const official = CU_WINGS_DATA[wing.id as keyof typeof CU_WINGS_DATA] || CU_WINGS_DATA.army;
+
+// Fetch events and notices for this wing from D1
+const events = await getEventsByWing(db, wing.id);
+const notices = await getNoticesByWing(db, wing.id);
+
+// Visual wing color system derived from the BNCC Flag & Emblem
+const wingThemes = {
+  army: {
+    name: 'Army Wing',
+    badgeTag: 'Karnaphuli Regiment',
+    accentText: 'text-red-400',
+    borderAccent: 'border-red-500/40',
+    bgBadge: 'bg-red-950/50 text-red-300 border-red-500/40',
+    dotBg: 'bg-red-500',
+    bgGlow: 'bg-red-500/15',
+    headerGradient: 'from-red-950/40 via-bncc-surface to-bncc-dark',
+    iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+  },
+  navy: {
+    name: 'Navy Wing',
+    badgeTag: '52 BNCC Flotilla',
+    accentText: 'text-blue-400',
+    borderAccent: 'border-blue-500/40',
+    bgBadge: 'bg-blue-950/50 text-blue-300 border-blue-500/40',
+    dotBg: 'bg-blue-500',
+    bgGlow: 'bg-blue-500/15',
+    headerGradient: 'from-blue-950/50 via-bncc-surface to-bncc-dark',
+    iconPath: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
+  },
+  air: {
+    name: 'Air Wing',
+    badgeTag: '57 BNCC Squadron',
+    accentText: 'text-sky-400',
+    borderAccent: 'border-sky-500/40',
+    bgBadge: 'bg-sky-950/50 text-sky-300 border-sky-500/40',
+    dotBg: 'bg-sky-400',
+    bgGlow: 'bg-sky-500/15',
+    headerGradient: 'from-sky-950/40 via-bncc-surface to-bncc-dark',
+    iconPath: 'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
+  },
+};
+
+const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
+---
+
+<Layout title={`${wing.name} Wing (${official.parentUnit}) — BNCC CU`}>
+  
+  <!-- Wing Banner Header -->
+  <section class={`relative overflow-hidden bg-gradient-to-b ${theme.headerGradient} py-16 sm:py-20 border-b border-bncc-border/80`}>
+    
+    <div class={`absolute top-0 right-0 w-96 h-96 ${theme.bgGlow} rounded-full blur-3xl pointer-events-none`}></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${theme.bgBadge}">
+            <span class={`w-2 h-2 rounded-full ${theme.dotBg}`}></span>
+            {wing.name} Wing · CU Contingent
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-100 tracking-tight">
+            {official.parentUnit}
+          </h1>
+          <p class="text-sm font-semibold text-bncc-gold">
+            University of Chittagong Unit
+          </p>
+          <p class="text-slate-300 text-base max-w-2xl">
+            {official.roleSummary}
+          </p>
+        </div>
+
+        <!-- Wing Insignia Icon Box -->
+        <div class={`w-20 h-20 rounded-2xl ${theme.bgGlow} border ${theme.borderAccent} flex items-center justify-center ${theme.accentText} shrink-0 shadow-lg`}>
+          <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={theme.iconPath} />
+          </svg>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    
+    <!-- Wing Details & Officer Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Main Overview -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="p-6 sm:p-8 rounded-2xl bg-bncc-card border border-bncc-border/80 space-y-5">
+          <h2 class="font-display text-xl font-bold text-slate-100 flex items-center gap-2">
+            <span>Wing Scope & Training Profile</span>
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-bncc-surface border border-bncc-border/60">
+              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block mb-1">Coverage Scope</span>
+              <p class="text-xs sm:text-sm text-slate-200 font-medium">{official.parentCoverage}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bncc-surface border border-bncc-border/60">
+              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block mb-1">Service Specialization</span>
+              <p class="text-xs sm:text-sm text-slate-200 font-medium">{official.serviceType}</p>
+            </div>
+          </div>
+
+          <p class="text-slate-300 text-sm leading-relaxed">
+            {wing.description || `${official.name} cadets at the University of Chittagong train on the Central Playground, participate in regional camps, and represent the CU contingent in national defense reviews.`}
+          </p>
+
+          <!-- Official Facebook Portal Box -->
+          <div class="p-4 rounded-xl bg-bncc-surface border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold text-bncc-gold uppercase block">Official Wing Facebook Community</span>
+              <p class="text-xs text-slate-400">Connect with active cadets, alumni, and regular CU training updates.</p>
+            </div>
+            <a 
+              href={official.facebookUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-xl bg-bncc-card hover:bg-slate-800 border border-bncc-border text-xs font-bold text-slate-100 flex items-center gap-2 transition-all shadow-md shrink-0"
+            >
+              <svg class="w-4 h-4 fill-current text-blue-400 shrink-0" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              <span>Visit Official Page</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-[10px] text-amber-300 font-bold">{official.followersCount}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PUO / Leadership Sidebar -->
+      <div class="space-y-6">
+        <div class={`p-6 rounded-2xl bg-bncc-card border ${theme.borderAccent} space-y-4`}>
+          <h3 class="font-display font-bold text-lg text-slate-100 border-b border-bncc-border/60 pb-3">
+            Platoon Leadership
+          </h3>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <span class="text-xs text-slate-400 block uppercase font-medium">Platoon Under Officer (PUO)</span>
+              {wing.puo_name ? (
+                <span class="font-semibold text-slate-100">{wing.puo_name}</span>
+              ) : (
+                <TodoBadge inline label="[TODO: confirm with wing officer]" />
+              )}
+            </div>
+
+            <div>
+              <span class="text-xs text-slate-400 block uppercase font-medium">Contact Details</span>
+              {wing.puo_contact ? (
+                <span class="font-mono text-slate-300">{wing.puo_contact}</span>
+              ) : (
+                <TodoBadge inline label="[TODO: confirm with wing officer]" />
+              )}
+            </div>
+
+            <div>
+              <span class="text-xs text-slate-400 block uppercase font-medium">University Unit Status</span>
+              <span class="text-xs text-slate-300 font-medium">Active Contingent Platoon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Wing Notices Feed -->
+    <section class="space-y-6">
+      <div class="flex items-center justify-between border-b border-bncc-border/60 pb-4">
+        <h2 class="font-display text-2xl font-bold text-slate-100">
+          {wing.name} Wing Notices
+        </h2>
+        <span class="text-xs font-mono text-slate-400">
+          Official Notice Board
+        </span>
+      </div>
+
+      {notices.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {notices.map((notice) => (
+            <div class="p-6 rounded-xl bg-bncc-card border border-bncc-border">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>{new Date(notice.published_at).toLocaleDateString()}</span>
+                {notice.pinned === 1 && (
+                  <span class={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${theme.bgBadge}`}>Pinned</span>
+                )}
+              </div>
+              <h3 class="font-bold text-slate-100 text-lg mb-2">{notice.title}</h3>
+              <p class="text-slate-300 text-sm">{notice.body}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="p-8 rounded-2xl bg-bncc-card border border-bncc-border/60 text-center">
+          <p class="text-slate-400 text-sm">
+            No specific notices published for the {wing.name} Wing at this time.
+          </p>
+        </div>
+      )}
+    </section>
+
+    <!-- Wing Events Section -->
+    <section class="space-y-6">
+      <div class="flex items-center justify-between border-b border-bncc-border/60 pb-4">
+        <h2 class="font-display text-2xl font-bold text-slate-100">
+          Upcoming & Recent Events
+        </h2>
+        <span class="text-xs font-mono text-slate-400">
+          Events Schedule
+        </span>
+      </div>
+
+      {events.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {events.map((event) => (
+            <div class="p-6 rounded-xl bg-bncc-card border border-bncc-border space-y-2">
+              <span class={`text-xs font-semibold ${theme.accentText}`}>{event.event_date}</span>
+              <h3 class="font-bold text-slate-100 text-lg">{event.title}</h3>
+              {event.location && (
+                <p class="text-xs text-slate-400">Location: {event.location}</p>
+              )}
+              {event.description && (
+                <p class="text-slate-300 text-sm mt-2">{event.description}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="p-8 rounded-2xl bg-bncc-card border border-bncc-border/60 text-center">
+          <p class="text-slate-400 text-sm">
+            No events scheduled for the {wing.name} Wing. Events will be listed here when published.
+          </p>
+        </div>
+      )}
+    </section>
+
+  </div>
+
+</Layout>

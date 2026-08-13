@@ -1,0 +1,380 @@
+---
+import { CU_PHOTOS } from '../data/cuMedia';
+---
+
+<section id="gallery" class="py-16 sm:py-24 bg-bncc-dark border-t border-bncc-border/80 relative overflow-hidden">
+  
+  <!-- Subtle decorative background glow -->
+  <div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-10 right-10 w-80 h-80 bg-sky-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header with CU-Friendly Badge & Controls -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-6 border-b border-bncc-border/60">
+      
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bncc-card border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <span class="w-2 h-2 rounded-full bg-bncc-gold animate-pulse"></span>
+          <span>Chittagong University Moments</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          CU & BNCC Visual Gallery
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+          Explore authentic photographs capturing the spirit of the University of Chittagong — from the legendary shuttle train and central playground drills to the scenic Hathazari hills.
+        </p>
+      </div>
+
+      <!-- Interactive Randomizer & Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          id="btn-randomize-gallery"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-amber-600/20 hover:from-amber-500/30 hover:to-amber-600/30 border border-amber-500/50 text-amber-300 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all active:scale-95 shadow-md shadow-amber-500/5"
+        >
+          <span class="text-base">🎲</span>
+          <span>Randomize Moments</span>
+        </button>
+
+        <button
+          id="btn-random-spotlight"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-bncc-card hover:bg-bncc-surface border border-bncc-border text-slate-200 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-bncc-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span>Surprise Me!</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Category Filter Tabs (English) -->
+    <div class="flex flex-wrap items-center gap-2 mb-8" id="gallery-filters">
+      <button 
+        data-filter="all" 
+        class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-bncc-gold text-bncc-dark shadow-md"
+      >
+        All Moments ({CU_PHOTOS.length})
+      </button>
+      <button 
+        data-filter="shuttle" 
+        class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-bncc-card hover:bg-bncc-surface text-slate-300 border border-bncc-border"
+      >
+        🚆 Shuttle Train Life
+      </button>
+      <button 
+        data-filter="ceremonial" 
+        class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-bncc-card hover:bg-bncc-surface text-slate-300 border border-bncc-border"
+      >
+        🎖️ Ceremonial & Drill
+      </button>
+      <button 
+        data-filter="campus" 
+        class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-bncc-card hover:bg-bncc-surface text-slate-300 border border-bncc-border"
+      >
+        ⛰️ Campus & Hills
+      </button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div 
+      id="gallery-grid" 
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-500"
+    >
+      {CU_PHOTOS.map((photo, index) => (
+        <div
+          data-category={photo.category}
+          data-index={index}
+          data-photo={JSON.stringify(photo)}
+          class="gallery-item group relative rounded-2xl bg-bncc-card border border-bncc-border/80 overflow-hidden flex flex-col justify-between hover:border-bncc-gold/60 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300 cursor-pointer"
+        >
+          <!-- Image Thumbnail with Aspect Ratio -->
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+            <img
+              src={photo.imageSrc}
+              alt={photo.title}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark/90 via-bncc-dark/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+            
+            <!-- Category Badge -->
+            <div class="absolute top-3 left-3">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-bncc-dark/80 backdrop-blur-md text-amber-300 border border-amber-500/30">
+                {photo.categoryLabel}
+              </span>
+            </div>
+
+            <!-- View Icon overlay -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+              <span class="p-3 rounded-full bg-bncc-gold/90 text-bncc-dark font-bold shadow-lg transform group-hover:scale-110 transition-transform">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex flex-col justify-between flex-grow space-y-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-400 mb-1">
+                <svg class="w-3.5 h-3.5 text-bncc-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="truncate">{photo.location}</span>
+              </div>
+              <h3 class="font-display font-bold text-slate-100 text-base group-hover:text-amber-300 transition-colors">
+                {photo.title}
+              </h3>
+              <p class="text-xs text-bncc-gold font-medium mt-0.5">
+                {photo.subtitle}
+              </p>
+              <p class="text-xs text-slate-300 mt-2 line-clamp-2 leading-relaxed">
+                {photo.description}
+              </p>
+            </div>
+
+            <!-- Footer attribution -->
+            <div class="pt-3 border-t border-bncc-border/50 flex items-center justify-between text-[10px] text-slate-400">
+              <span class="truncate">Source: {photo.sourceCredit}</span>
+              <span class="text-amber-400 font-semibold uppercase shrink-0">View ↗</span>
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+
+  <!-- Interactive Lightbox Modal -->
+  <div 
+    id="gallery-modal" 
+    class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6"
+    aria-hidden="true"
+    role="dialog"
+  >
+    <div class="relative w-full max-w-5xl bg-bncc-dark rounded-2xl border border-bncc-border overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-bncc-border/80 bg-bncc-surface/80">
+        <div class="flex items-center gap-3">
+          <span id="modal-category-badge" class="px-2.5 py-1 rounded text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            CU Moment
+          </span>
+          <span id="modal-location" class="text-xs text-slate-400"></span>
+        </div>
+        <button
+          id="btn-close-modal"
+          type="button"
+          class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          aria-label="Close modal"
+        >
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Main View (Image + Info) -->
+      <div class="overflow-y-auto flex-grow grid grid-cols-1 lg:grid-cols-3">
+        <!-- Image Area -->
+        <div class="lg:col-span-2 bg-black flex items-center justify-center p-2 sm:p-4 min-h-[300px] lg:min-h-[450px]">
+          <img 
+            id="modal-image" 
+            src="" 
+            alt="CU Moment View" 
+            class="max-h-[65vh] w-auto object-contain rounded-lg shadow-xl"
+          />
+        </div>
+
+        <!-- Info Sidebar -->
+        <div class="p-6 bg-bncc-card flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-bncc-border space-y-6">
+          <div class="space-y-4">
+            <div>
+              <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-100"></h3>
+              <p id="modal-subtitle" class="text-sm font-semibold text-bncc-gold mt-1"></p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-bncc-surface border border-bncc-border/60 text-xs space-y-1">
+              <span class="text-slate-400 uppercase font-semibold block text-[10px]">Location on CU Campus</span>
+              <p id="modal-location-detailed" class="text-slate-200 font-medium"></p>
+            </div>
+
+            <p id="modal-description" class="text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <div class="pt-4 border-t border-bncc-border/60 space-y-3">
+            <div class="text-xs text-slate-400">
+              <strong class="text-slate-300">Authentic Source:</strong>
+              <span id="modal-credit" class="block text-slate-400 mt-0.5"></span>
+            </div>
+
+            <!-- Modal Nav Buttons -->
+            <div class="flex items-center justify-between gap-3 pt-2">
+              <button 
+                id="btn-prev-modal"
+                class="flex-1 py-2 px-3 rounded-lg bg-bncc-surface hover:bg-slate-800 text-xs font-semibold text-slate-200 border border-bncc-border flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>← Previous</span>
+              </button>
+              <button 
+                id="btn-next-modal"
+                class="flex-1 py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-semibold text-bncc-dark flex items-center justify-center gap-1.5 transition-colors font-bold"
+              >
+                <span>Next →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<script>
+  // Interactive Gallery Logic: Filters, Randomizer, Lightbox Modal
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const galleryGrid = document.getElementById('gallery-grid');
+  const galleryItems = Array.from(document.querySelectorAll<HTMLElement>('.gallery-item'));
+  const btnRandomize = document.getElementById('btn-randomize-gallery');
+  const btnSurprise = document.getElementById('btn-random-spotlight');
+
+  // Modal elements
+  const modal = document.getElementById('gallery-modal');
+  const btnCloseModal = document.getElementById('btn-close-modal');
+  const modalImage = document.getElementById('modal-image') as HTMLImageElement;
+  const modalTitle = document.getElementById('modal-title');
+  const modalSubtitle = document.getElementById('modal-subtitle');
+  const modalLocation = document.getElementById('modal-location');
+  const modalLocationDetailed = document.getElementById('modal-location-detailed');
+  const modalDescription = document.getElementById('modal-description');
+  const modalCategoryBadge = document.getElementById('modal-category-badge');
+  const modalCredit = document.getElementById('modal-credit');
+  const btnPrev = document.getElementById('btn-prev-modal');
+  const btnNext = document.getElementById('btn-next-modal');
+
+  let currentPhotosList: any[] = [];
+  let currentActiveIndex = 0;
+
+  // Extract photos list from DOM data attributes
+  function refreshPhotosList() {
+    currentPhotosList = galleryItems
+      .filter(item => !item.classList.contains('hidden'))
+      .map(item => JSON.parse(item.getAttribute('data-photo') || '{}'));
+  }
+  refreshPhotosList();
+
+  // Category Filtering
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('active', 'bg-bncc-gold', 'text-bncc-dark');
+        b.classList.add('bg-bncc-card', 'text-slate-300');
+      });
+      btn.classList.add('active', 'bg-bncc-gold', 'text-bncc-dark');
+      btn.classList.remove('bg-bncc-card', 'text-slate-300');
+
+      const filter = btn.getAttribute('data-filter');
+      galleryItems.forEach(item => {
+        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+      refreshPhotosList();
+    });
+  });
+
+  // Randomizer: Shuffle DOM Items with quick transition
+  btnRandomize?.addEventListener('click', () => {
+    if (!galleryGrid) return;
+    
+    galleryGrid.classList.add('opacity-40', 'scale-[0.98]');
+    setTimeout(() => {
+      const shuffled = [...galleryItems].sort(() => Math.random() - 0.5);
+      shuffled.forEach(item => galleryGrid.appendChild(item));
+      galleryGrid.classList.remove('opacity-40', 'scale-[0.98]');
+      refreshPhotosList();
+    }, 200);
+  });
+
+  // Open Lightbox for a photo index
+  function openModalForPhoto(photo: any, index: number) {
+    if (!modal || !photo) return;
+    currentActiveIndex = index;
+    if (modalImage) modalImage.src = photo.imageSrc;
+    if (modalTitle) modalTitle.textContent = photo.title;
+    if (modalSubtitle) modalSubtitle.textContent = photo.subtitle;
+    if (modalLocation) modalLocation.textContent = photo.location;
+    if (modalLocationDetailed) modalLocationDetailed.textContent = photo.location;
+    if (modalDescription) modalDescription.textContent = photo.description;
+    if (modalCategoryBadge) modalCategoryBadge.textContent = photo.categoryLabel;
+    if (modalCredit) modalCredit.textContent = photo.sourceCredit;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  // Surprise Me / Random Spotlight
+  btnSurprise?.addEventListener('click', () => {
+    refreshPhotosList();
+    if (currentPhotosList.length === 0) return;
+    const randIdx = Math.floor(Math.random() * currentPhotosList.length);
+    openModalForPhoto(currentPhotosList[randIdx], randIdx);
+  });
+
+  // Card click opens modal
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const photo = JSON.parse(item.getAttribute('data-photo') || '{}');
+      const idx = currentPhotosList.findIndex(p => p.id === photo.id);
+      openModalForPhoto(photo, idx >= 0 ? idx : 0);
+    });
+  });
+
+  // Modal navigation
+  btnPrev?.addEventListener('click', () => {
+    if (currentPhotosList.length === 0) return;
+    currentActiveIndex = (currentActiveIndex - 1 + currentPhotosList.length) % currentPhotosList.length;
+    openModalForPhoto(currentPhotosList[currentActiveIndex], currentActiveIndex);
+  });
+
+  btnNext?.addEventListener('click', () => {
+    if (currentPhotosList.length === 0) return;
+    currentActiveIndex = (currentActiveIndex + 1) % currentPhotosList.length;
+    openModalForPhoto(currentPhotosList[currentActiveIndex], currentActiveIndex);
+  });
+
+  btnCloseModal?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (modal?.classList.contains('flex')) {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') btnPrev?.click();
+      if (e.key === 'ArrowRight') btnNext?.click();
+    }
+  });
+</script>
