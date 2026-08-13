@@ -15,81 +15,91 @@ const wingConfig = {
     accentColor: 'text-red-400',
     borderColor: 'border-red-500/30 hover:border-red-500/60',
     glowBg: 'bg-red-500/10',
-    badgeClass: 'bg-red-950/40 text-red-300 border-red-500/40',
+    badgeClass: 'bg-red-950/80 text-red-300 border-red-500/40',
     badgeDot: 'bg-red-500',
     btnClass: 'bg-red-500/20 text-red-300 hover:bg-red-500/30 border-red-500/40',
     fbBtnClass: 'bg-red-950/30 hover:bg-red-900/40 text-red-300 border-red-500/30',
-    iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
   },
   navy: {
     accentColor: 'text-blue-400',
     borderColor: 'border-blue-500/30 hover:border-blue-500/60',
     glowBg: 'bg-blue-500/10',
-    badgeClass: 'bg-blue-950/40 text-blue-300 border-blue-500/40',
+    badgeClass: 'bg-blue-950/80 text-blue-300 border-blue-500/40',
     badgeDot: 'bg-blue-500',
     btnClass: 'bg-blue-500/20 text-blue-300 hover:bg-blue-500/30 border-blue-500/40',
     fbBtnClass: 'bg-blue-950/30 hover:bg-blue-900/40 text-blue-300 border-blue-500/30',
-    iconPath: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
   },
   air: {
     accentColor: 'text-sky-400',
     borderColor: 'border-sky-500/30 hover:border-sky-500/60',
     glowBg: 'bg-sky-500/10',
-    badgeClass: 'bg-sky-950/40 text-sky-300 border-sky-500/40',
+    badgeClass: 'bg-sky-950/80 text-sky-300 border-sky-500/40',
     badgeDot: 'bg-sky-400',
     btnClass: 'bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 border-sky-500/40',
     fbBtnClass: 'bg-sky-950/30 hover:bg-sky-900/40 text-sky-300 border-sky-500/30',
-    iconPath: 'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
   },
 };
 
 const config = wingConfig[wing.id as keyof typeof wingConfig] || wingConfig.army;
 ---
 
-<div class={`relative rounded-2xl bg-bncc-card p-6 sm:p-8 border transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 hover:shadow-xl ${config.borderColor}`}>
+<div class={`relative rounded-2xl bg-bncc-card overflow-hidden border transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 hover:shadow-2xl ${config.borderColor}`}>
   
-  <!-- Subtle Top Glow -->
-  <div class={`absolute inset-x-0 top-0 h-1.5 rounded-t-2xl ${config.glowBg}`}></div>
+  <!-- Top Visual Banner Image -->
+  <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+    <img 
+      src={official.coverImage} 
+      alt={`${wing.name} Contingent Training`} 
+      loading="lazy"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-bncc-card via-bncc-dark/50 to-transparent"></div>
 
-  <div class="space-y-5">
-    
-    <!-- Wing Header Badge -->
-    <div class="flex items-center justify-between">
-      <span class={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${config.badgeClass}`}>
+    <!-- Wing Header Badge and Official Logo on Image -->
+    <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+      <span class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider backdrop-blur-md border ${config.badgeClass}`}>
         <span class={`w-2 h-2 rounded-full ${config.badgeDot}`}></span>
-        {wing.name} Wing · CU Contingent
+        {wing.name} Wing
       </span>
 
-      <div class={`w-10 h-10 rounded-xl ${config.glowBg} flex items-center justify-center ${config.accentColor}`}>
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={config.iconPath} />
-        </svg>
+      <!-- Official Wing Logo Emblem -->
+      <div class="w-10 h-10 rounded-full overflow-hidden bg-bncc-dark/90 p-0.5 border-2 border-white/20 shadow-xl group-hover:scale-110 transition-transform">
+        <img 
+          src={official.logoImage} 
+          alt={`${wing.name} Official Emblem`} 
+          class="w-full h-full object-cover rounded-full"
+        />
       </div>
     </div>
 
-    <!-- Unit Title -->
-    <div>
-      <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-white transition-colors">
+    <!-- Unit Title at bottom of banner -->
+    <div class="absolute bottom-3 left-4 right-4">
+      <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-100 drop-shadow-md group-hover:text-white transition-colors">
         {official.parentUnit}
       </h3>
-      <p class="text-xs text-slate-400 mt-1">
+      <p class="text-xs text-bncc-gold font-medium mt-0.5">
         University of Chittagong Unit
       </p>
     </div>
+  </div>
 
-    <!-- Coverage / Service Scope -->
-    <div class="p-3 rounded-xl bg-bncc-surface/70 border border-bncc-border/60 text-xs space-y-1">
-      <span class="text-[10px] uppercase font-semibold text-slate-400 block tracking-wider">Territory / Scope</span>
-      <p class="text-slate-200 font-medium">{official.parentCoverage}</p>
+  <div class="p-5 sm:p-6 space-y-4 flex-grow flex flex-col justify-between">
+    
+    <div class="space-y-3">
+      <!-- Territory / Service Scope -->
+      <div class="p-3 rounded-xl bg-bncc-surface/70 border border-bncc-border/60 text-xs space-y-1">
+        <span class="text-[10px] uppercase font-semibold text-slate-400 block tracking-wider">Territory / Scope</span>
+        <p class="text-slate-200 font-medium truncate">{official.parentCoverage}</p>
+      </div>
+
+      <!-- Role Summary -->
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+        {official.roleSummary}
+      </p>
     </div>
 
-    <!-- Role Summary -->
-    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-      {official.roleSummary}
-    </p>
-
-    <!-- Official Facebook Page Badge -->
-    <div class="pt-2">
+    <div class="space-y-4 pt-2">
+      <!-- Official Facebook Page Link -->
       <a 
         href={official.facebookUrl}
         target="_blank"
@@ -106,21 +116,19 @@ const config = wingConfig[wing.id as keyof typeof wingConfig] || wingConfig.army
           {official.followersCount}
         </span>
       </a>
+
+      <!-- Action Button -->
+      <a 
+        href={`/wings/${wing.id}`}
+        class={`w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border transition-all duration-200 ${config.btnClass}`}
+      >
+        <span>Explore {wing.name} Wing</span>
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
     </div>
 
-  </div>
-
-  <!-- Action Button -->
-  <div class="pt-5 mt-5 border-t border-bncc-border/40">
-    <a 
-      href={`/wings/${wing.id}`}
-      class={`w-full py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 border transition-all duration-200 ${config.btnClass}`}
-    >
-      <span>Explore {wing.name} Wing</span>
-      <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-      </svg>
-    </a>
   </div>
 
 </div>

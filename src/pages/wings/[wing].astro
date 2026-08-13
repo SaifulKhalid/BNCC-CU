@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import TodoBadge from '../../components/TodoBadge.astro';
 import { getWingBySlug, getEventsByWing, getNoticesByWing } from '../../lib/db';
 import { CU_WINGS_DATA } from '../../data/cuWings';
+import { getPhotosByWing } from '../../data/cuMedia';
 
 const { wing: wingSlug } = Astro.params;
 const db = Astro.locals.runtime?.env?.DB;
@@ -19,6 +20,7 @@ if (!wing) {
 }
 
 const official = CU_WINGS_DATA[wing.id as keyof typeof CU_WINGS_DATA] || CU_WINGS_DATA.army;
+const wingPhotos = getPhotosByWing(wing.id as any);
 
 // Fetch events and notices for this wing from D1
 const events = await getEventsByWing(db, wing.id);
@@ -31,33 +33,30 @@ const wingThemes = {
     badgeTag: 'Karnaphuli Regiment',
     accentText: 'text-red-400',
     borderAccent: 'border-red-500/40',
-    bgBadge: 'bg-red-950/50 text-red-300 border-red-500/40',
+    bgBadge: 'bg-red-950/70 text-red-300 border-red-500/40',
     dotBg: 'bg-red-500',
     bgGlow: 'bg-red-500/15',
-    headerGradient: 'from-red-950/40 via-bncc-surface to-bncc-dark',
-    iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    headerGradient: 'from-red-950/60 via-bncc-surface to-bncc-dark',
   },
   navy: {
     name: 'Navy Wing',
     badgeTag: '52 BNCC Flotilla',
     accentText: 'text-blue-400',
     borderAccent: 'border-blue-500/40',
-    bgBadge: 'bg-blue-950/50 text-blue-300 border-blue-500/40',
+    bgBadge: 'bg-blue-950/70 text-blue-300 border-blue-500/40',
     dotBg: 'bg-blue-500',
     bgGlow: 'bg-blue-500/15',
-    headerGradient: 'from-blue-950/50 via-bncc-surface to-bncc-dark',
-    iconPath: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
+    headerGradient: 'from-blue-950/60 via-bncc-surface to-bncc-dark',
   },
   air: {
     name: 'Air Wing',
     badgeTag: '57 BNCC Squadron',
     accentText: 'text-sky-400',
     borderAccent: 'border-sky-500/40',
-    bgBadge: 'bg-sky-950/50 text-sky-300 border-sky-500/40',
+    bgBadge: 'bg-sky-950/70 text-sky-300 border-sky-500/40',
     dotBg: 'bg-sky-400',
     bgGlow: 'bg-sky-500/15',
-    headerGradient: 'from-sky-950/40 via-bncc-surface to-bncc-dark',
-    iconPath: 'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
+    headerGradient: 'from-sky-950/60 via-bncc-surface to-bncc-dark',
   },
 };
 
@@ -66,36 +65,51 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
 
 <Layout title={`${wing.name} Wing (${official.parentUnit}) — BNCC CU`}>
   
-  <!-- Wing Banner Header -->
-  <section class={`relative overflow-hidden bg-gradient-to-b ${theme.headerGradient} py-16 sm:py-20 border-b border-bncc-border/80`}>
+  <!-- Wing Banner Header with Real Cover Photo Background & Wing Logo -->
+  <section class="relative overflow-hidden py-16 sm:py-24 border-b border-bncc-border/80 bg-bncc-dark">
     
-    <div class={`absolute top-0 right-0 w-96 h-96 ${theme.bgGlow} rounded-full blur-3xl pointer-events-none`}></div>
+    <!-- Background Image with Dark Vignette -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src={official.coverImage} 
+        alt={official.name}
+        fetchpriority="high"
+        class="w-full h-full object-cover opacity-20 filter blur-[1px] scale-105" 
+      />
+      <div class={`absolute inset-0 bg-gradient-to-b ${theme.headerGradient} opacity-90`}></div>
+    </div>
+    
+    <div class={`absolute top-0 right-0 w-96 h-96 ${theme.bgGlow} rounded-full blur-3xl pointer-events-none z-0`}></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
         
-        <div class="space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${theme.bgBadge}">
+        <div class="space-y-4 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider backdrop-blur-md border ${theme.bgBadge}">
             <span class={`w-2 h-2 rounded-full ${theme.dotBg}`}></span>
-            {wing.name} Wing · CU Contingent
+            <span>{wing.name} Wing · University of Chittagong</span>
           </div>
-          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-100 tracking-tight">
-            {official.parentUnit}
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-100 tracking-tight flex items-center gap-3">
+            <span>{official.parentUnit}</span>
           </h1>
-          <p class="text-sm font-semibold text-bncc-gold">
-            University of Chittagong Unit
+          <p class="text-base font-semibold text-bncc-gold">
+            University of Chittagong Unit · {official.establishedInfo}
           </p>
-          <p class="text-slate-300 text-base max-w-2xl">
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
             {official.roleSummary}
           </p>
         </div>
 
-        <!-- Wing Insignia Icon Box -->
-        <div class={`w-20 h-20 rounded-2xl ${theme.bgGlow} border ${theme.borderAccent} flex items-center justify-center ${theme.accentText} shrink-0 shadow-lg`}>
-          <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={theme.iconPath} />
-          </svg>
+        <!-- Official Wing Logo Emblem in Hero Header -->
+        <div class="shrink-0 flex items-center gap-4">
+          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white/20 shadow-2xl bg-bncc-dark/95 p-1 group">
+            <img 
+              src={official.logoImage} 
+              alt={`${official.name} Crest`}
+              class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" 
+            />
+          </div>
         </div>
 
       </div>
@@ -104,7 +118,7 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
   </section>
 
   <!-- Content Section -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
     
     <!-- Wing Details & Officer Section -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -112,7 +126,8 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
       <!-- Main Overview -->
       <div class="lg:col-span-2 space-y-6">
         <div class="p-6 sm:p-8 rounded-2xl bg-bncc-card border border-bncc-border/80 space-y-5">
-          <h2 class="font-display text-xl font-bold text-slate-100 flex items-center gap-2">
+          <h2 class="font-display text-xl font-bold text-slate-100 flex items-center gap-2.5">
+            <img src={official.logoImage} alt="" class="w-6 h-6 rounded-full object-cover inline-block" />
             <span>Wing Scope & Training Profile</span>
           </h2>
 
@@ -151,12 +166,15 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
         </div>
       </div>
 
-      <!-- PUO / Leadership Sidebar -->
+      <!-- PUO / Leadership Sidebar with Wing Logo -->
       <div class="space-y-6">
         <div class={`p-6 rounded-2xl bg-bncc-card border ${theme.borderAccent} space-y-4`}>
-          <h3 class="font-display font-bold text-lg text-slate-100 border-b border-bncc-border/60 pb-3">
-            Platoon Leadership
-          </h3>
+          <div class="flex items-center gap-3 border-b border-bncc-border/60 pb-3">
+            <img src={official.logoImage} alt="" class="w-8 h-8 rounded-full object-cover" />
+            <h3 class="font-display font-bold text-lg text-slate-100">
+              Platoon Leadership
+            </h3>
+          </div>
 
           <div class="space-y-3 text-sm">
             <div>
@@ -186,6 +204,63 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
       </div>
 
     </div>
+
+    <!-- Wing Visual Gallery: Training & Moments in Action -->
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-bncc-border/60 pb-4">
+        <div>
+          <span class={`text-xs font-semibold uppercase tracking-widest ${theme.accentText}`}>Visual Archives</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+            {wing.name} in Action
+          </h2>
+        </div>
+        <a 
+          href="/#gallery" 
+          class="text-xs font-semibold text-bncc-gold hover:underline flex items-center gap-1"
+        >
+          <span>View All Contingent Photos ↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {official.galleryImages.map((img, idx) => (
+          <div 
+            class="wing-photo-item group relative rounded-2xl bg-bncc-card border border-bncc-border/80 overflow-hidden hover:border-bncc-gold/60 transition-all duration-300 cursor-pointer shadow-lg"
+            data-src={img.src}
+            data-title={img.title}
+            data-caption={img.caption}
+          >
+            <div class="aspect-[16/10] overflow-hidden bg-slate-900">
+              <img 
+                src={img.src} 
+                alt={img.title} 
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark/90 via-bncc-dark/20 to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+              
+              <!-- Zoom overlay icon -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                <span class="p-2.5 rounded-full bg-bncc-gold/90 text-bncc-dark font-bold shadow-lg">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-1">
+              <h3 class="font-display font-bold text-slate-100 text-sm group-hover:text-amber-300 transition-colors">
+                {img.title}
+              </h3>
+              <p class="text-xs text-slate-400 line-clamp-2">
+                {img.caption}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
 
     <!-- Wing Notices Feed -->
     <section class="space-y-6">
@@ -259,4 +334,60 @@ const theme = wingThemes[wing.id as keyof typeof wingThemes] || wingThemes.army;
 
   </div>
 
+  <!-- Simple Photo Lightbox for Wing Page -->
+  <div 
+    id="wing-modal" 
+    class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4"
+    role="dialog"
+  >
+    <div class="relative max-w-4xl w-full bg-bncc-dark rounded-2xl border border-bncc-border overflow-hidden shadow-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="wing-modal-title" class="font-display text-lg font-bold text-slate-100"></h3>
+          <p id="wing-modal-caption" class="text-xs text-slate-300"></p>
+        </div>
+        <button id="btn-close-wing-modal" class="p-2 text-slate-400 hover:text-white rounded-lg">✕</button>
+      </div>
+      <div class="bg-black rounded-lg overflow-hidden flex items-center justify-center max-h-[70vh]">
+        <img id="wing-modal-img" src="" alt="Wing Photo" class="max-h-[65vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
 </Layout>
+
+<script>
+  const wingPhotos = document.querySelectorAll<HTMLElement>('.wing-photo-item');
+  const modal = document.getElementById('wing-modal');
+  const modalImg = document.getElementById('wing-modal-img') as HTMLImageElement;
+  const modalTitle = document.getElementById('wing-modal-title');
+  const modalCaption = document.getElementById('wing-modal-caption');
+  const btnClose = document.getElementById('btn-close-wing-modal');
+
+  wingPhotos.forEach(item => {
+    item.addEventListener('click', () => {
+      if (!modal || !modalImg) return;
+      modalImg.src = item.dataset.src || '';
+      if (modalTitle) modalTitle.textContent = item.dataset.title || '';
+      if (modalCaption) modalCaption.textContent = item.dataset.caption || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeWingModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  btnClose?.addEventListener('click', closeWingModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeWingModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('flex')) closeWingModal();
+  });
+</script>

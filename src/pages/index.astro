@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import WingCard from '../components/WingCard.astro';
 import CuInteractiveGallery from '../components/CuInteractiveGallery.astro';
-import CuCadetCulture from '../components/CuCadetCulture.astro';
 import { getAllWings, getLatestNotices } from '../lib/db';
 import type { Notice } from '../types';
 
@@ -16,27 +15,52 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
 
 <Layout title="BNCC CU — Bangladesh National Cadet Corps | University of Chittagong">
   
-  <!-- Hero Section -->
+  <!-- Hero Section with Dual Crests & Wing Logos -->
   <section class="relative overflow-hidden bg-gradient-to-b from-bncc-dark via-bncc-surface to-bncc-dark py-16 lg:py-24 border-b border-bncc-border/60">
     
     <!-- Decorative Grid Background & Glows -->
     <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
     <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-10 left-10 w-72 h-72 bg-red-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-72 h-72 bg-sky-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
       
-      <!-- BNCC Official Emblem in Hero -->
-      <div class="flex justify-center mb-6">
+      <!-- Dual Official Emblems: BNCC Crest + University of Chittagong Crest -->
+      <div class="flex justify-center items-center gap-4 sm:gap-6 mb-6">
+        
+        <!-- BNCC Official Crest -->
         <div class="relative group">
-          <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-red-600 via-bncc-gold to-sky-500 opacity-60 blur-md group-hover:opacity-80 transition duration-500"></div>
-          <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-bncc-dark p-2 border-2 border-bncc-gold/40 shadow-2xl flex items-center justify-center">
+          <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-red-600 via-bncc-gold to-sky-500 opacity-70 blur-md group-hover:opacity-100 transition duration-500"></div>
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-bncc-dark p-2 border-2 border-bncc-gold/50 shadow-2xl flex items-center justify-center">
             <img 
               src="/images/bncc-logo.png" 
               alt="Bangladesh National Cadet Corps Crest" 
+              fetchpriority="high"
               class="w-full h-full object-contain drop-shadow" 
             />
           </div>
+          <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-bncc-dark/95 border border-bncc-gold/40 text-amber-300 shadow">
+            BNCC HQ
+          </span>
         </div>
+
+        <!-- CU Official Crest -->
+        <div class="relative group">
+          <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-amber-500 via-sky-400 to-blue-600 opacity-60 blur-md group-hover:opacity-100 transition duration-500"></div>
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-bncc-dark p-2 border-2 border-slate-600 shadow-2xl flex items-center justify-center">
+            <img 
+              src="/images/cu-logo.png" 
+              alt="University of Chittagong Crest" 
+              fetchpriority="high"
+              class="w-full h-full object-contain drop-shadow" 
+            />
+          </div>
+          <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-bncc-dark/95 border border-slate-600 text-slate-300 shadow">
+            CU CAMPUS
+          </span>
+        </div>
+
       </div>
 
       <!-- Contingent Badge Tag with Tri-wing colors & CU location -->
@@ -69,14 +93,14 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
 
       <!-- Subtitle -->
       <p class="mt-6 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Official unified digital home representing the Army (Karnaphuli Regiment), Navy (52 Flotilla), and Air (57 Squadron) wings of the BNCC CU Contingent in the scenic hills of Hathazari.
+        Official unified digital portal representing the Army (Karnaphuli Regiment), Navy (52 Flotilla), and Air (57 Squadron) wings of the BNCC CU Contingent in Hathazari, Chattogram.
       </p>
 
       <!-- CTA Buttons -->
       <div class="mt-8 flex flex-wrap justify-center gap-4">
         <a 
           href="#wings" 
-          class="px-6 py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-500 to-amber-600 text-bncc-dark hover:from-amber-400 hover:to-amber-500 shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2 font-bold"
+          class="px-6 py-3.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-bncc-dark hover:from-amber-400 hover:to-amber-500 shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2"
         >
           <span>Explore Wings</span>
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -85,9 +109,9 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
         </a>
         <a 
           href="#gallery" 
-          class="px-6 py-3.5 rounded-xl text-sm font-semibold bg-bncc-card hover:bg-bncc-surface text-slate-200 border border-amber-500/30 transition-all flex items-center gap-2"
+          class="px-6 py-3.5 rounded-xl text-sm font-semibold bg-bncc-card hover:bg-bncc-surface text-amber-300 border border-amber-500/40 shadow-md transition-all flex items-center gap-2"
         >
-          <span>📸 CU Moments Gallery</span>
+          <span>📸 Visual Drill Archives</span>
         </a>
         <a 
           href="/about" 
@@ -95,6 +119,103 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
         >
           About BNCC CU
         </a>
+      </div>
+
+      <!-- Hero Visual Photo Montage Strip with Wing Logos -->
+      <div class="mt-14 max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+        
+        <!-- Army Card with Army Logo -->
+        <a href="/wings/army" class="group relative rounded-2xl overflow-hidden border border-red-500/30 bg-bncc-card hover:border-red-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+            <img 
+              src="/images/ARMY/767674492_1591147979716852_3938133851416900865_n.jpg" 
+              alt="Army Wing Training" 
+              fetchpriority="high"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark via-bncc-dark/30 to-transparent"></div>
+          </div>
+          
+          <!-- Army Logo Badge Top Right -->
+          <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full overflow-hidden border border-red-500/60 bg-bncc-dark shadow-md">
+            <img src="/images/army-logo.jpg" alt="Army Logo" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="absolute bottom-2.5 left-3 right-3">
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-red-950/80 text-red-300 border border-red-500/40 mb-1">ARMY</span>
+            <p class="text-xs font-bold text-slate-100 truncate">Karnaphuli Regiment</p>
+          </div>
+        </a>
+
+        <!-- Navy Card with Navy Logo -->
+        <a href="/wings/navy" class="group relative rounded-2xl overflow-hidden border border-blue-500/30 bg-bncc-card hover:border-blue-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+            <img 
+              src="/images/NAVAL/540761115_1271832504953789_9207567583756287727_n.jpg" 
+              alt="Navy Wing Flotilla" 
+              fetchpriority="high"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark via-bncc-dark/30 to-transparent"></div>
+          </div>
+
+          <!-- Navy Logo Badge Top Right -->
+          <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full overflow-hidden border border-blue-500/60 bg-bncc-dark shadow-md">
+            <img src="/images/naval-logo.jpg" alt="Naval Logo" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="absolute bottom-2.5 left-3 right-3">
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-blue-950/80 text-blue-300 border border-blue-500/40 mb-1">NAVY</span>
+            <p class="text-xs font-bold text-slate-100 truncate">52 BNCC Flotilla</p>
+          </div>
+        </a>
+
+        <!-- Air Card with Air Logo -->
+        <a href="/wings/air" class="group relative rounded-2xl overflow-hidden border border-sky-500/30 bg-bncc-card hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+            <img 
+              src="/images/AIR/563457544_795404739964887_6579338810834273875_n.jpg" 
+              alt="Air Wing Squadron" 
+              fetchpriority="high"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark via-bncc-dark/30 to-transparent"></div>
+          </div>
+
+          <!-- Air Logo Badge Top Right -->
+          <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full overflow-hidden border border-sky-500/60 bg-bncc-dark shadow-md">
+            <img src="/images/air-logo.jpg" alt="Air Logo" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="absolute bottom-2.5 left-3 right-3">
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-sky-950/80 text-sky-300 border border-sky-500/40 mb-1">AIR</span>
+            <p class="text-xs font-bold text-slate-100 truncate">57 BNCC Squadron</p>
+          </div>
+        </a>
+
+        <!-- Joint Drills Card with BNCC Crest -->
+        <a href="#gallery" class="group relative rounded-2xl overflow-hidden border border-amber-500/30 bg-bncc-card hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+            <img 
+              src="/images/COMBINED/769309488_1570782018392168_5872692205127787660_n.jpg" 
+              alt="Joint Tri-Service Drills" 
+              fetchpriority="high"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark via-bncc-dark/30 to-transparent"></div>
+          </div>
+
+          <!-- BNCC Logo Badge Top Right -->
+          <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full overflow-hidden border border-amber-500/60 bg-bncc-dark p-0.5 shadow-md">
+            <img src="/images/bncc-logo.png" alt="BNCC Logo" class="w-full h-full object-contain" />
+          </div>
+
+          <div class="absolute bottom-2.5 left-3 right-3">
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950/80 text-amber-300 border border-amber-500/40 mb-1">TRI-SERVICE</span>
+            <p class="text-xs font-bold text-slate-100 truncate">Combined Battalion</p>
+          </div>
+        </a>
+
       </div>
 
     </div>
@@ -113,7 +234,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
       </p>
     </div>
 
-    <!-- 3 Wing Cards Grid -->
+    <!-- 3 Wing Cards Grid with Real Cover Photos and Wing Logos -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
       {wings.map(wing => (
         <WingCard wing={wing} />
@@ -122,11 +243,8 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
 
   </section>
 
-  <!-- Interactive CU & BNCC Visual Gallery with Randomizer & Lightbox -->
+  <!-- Interactive BNCC Visual Gallery with Category Filters, Randomizer & Lightbox -->
   <CuInteractiveGallery />
-
-  <!-- CU Campus Life & Cadet Culture Interactive Component -->
-  <CuCadetCulture />
 
   <!-- Standard BNCC Training & Certification Section -->
   <section class="py-16 bg-bncc-surface/40 border-t border-bncc-border/60">
@@ -229,7 +347,7 @@ const latestNotices: Notice[] = await getLatestNotices(db, 3);
           ))}
         </div>
       ) : (
-        <!-- Empty State (No Notice Fabrication) -->
+        <!-- Empty State -->
         <div class="rounded-2xl bg-bncc-card border border-bncc-border/80 p-8 text-center max-w-xl mx-auto">
           <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

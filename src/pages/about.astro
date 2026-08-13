@@ -6,31 +6,45 @@ import { CU_WINGS_DATA } from '../data/cuWings';
 
 <Layout title="About BNCC CU — Bangladesh National Cadet Corps | University of Chittagong">
 
-  <!-- Header Banner -->
+  <!-- Header Banner with Dual Institutional Crests -->
   <section class="bg-gradient-to-b from-bncc-surface to-bncc-dark py-16 border-b border-bncc-border/60 relative overflow-hidden">
     <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bncc-card border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">
-          <span>University of Chittagong Contingent</span>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+        
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bncc-card border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-1">
+            <span>University of Chittagong Contingent</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-100">
+            BNCC at University of Chittagong
+          </h1>
+          <p class="text-sm font-semibold text-bncc-gold">
+            Leadership, Patriotism and Selfless Service Across Three Military Wings
+          </p>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Established on March 31, 1976, the Bangladesh National Cadet Corps (BNCC) at the University of Chittagong fosters leadership, patriotism, moral discipline, and selfless community service among university students across all three armed wings.
+          </p>
         </div>
-        <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-100 mt-2">
-          BNCC at University of Chittagong
-        </h1>
-        <p class="text-sm font-semibold text-bncc-gold mt-1">
-          Leadership, Patriotism and Selfless Service in the Scenic Campus of CU
-        </p>
-        <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
-          Established on March 31, 1976, the Bangladesh National Cadet Corps (BNCC) at the University of Chittagong fosters leadership, patriotism, moral discipline, and selfless community service among university students across all three armed wings.
-        </p>
+
+        <!-- Dual Crests: BNCC Crest & CU Crest -->
+        <div class="shrink-0 flex items-center gap-4 bg-bncc-card/80 p-4 rounded-2xl border border-bncc-border shadow-xl">
+          <div class="w-16 h-16 rounded-full bg-bncc-surface p-1.5 border border-amber-500/40 flex items-center justify-center">
+            <img src="/images/bncc-logo.png" alt="BNCC Crest" class="w-full h-full object-contain drop-shadow" />
+          </div>
+          <div class="w-16 h-16 rounded-full bg-bncc-surface p-1.5 border border-slate-700 flex items-center justify-center">
+            <img src="/images/cu-logo.png" alt="CU Crest" class="w-full h-full object-contain drop-shadow" />
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
 
-    <!-- Contingent Structure & Official Wing Portals -->
+    <!-- Contingent Structure & Official Wing Portals with Real Photos & Wing Logos -->
     <section class="space-y-6">
       <div class="border-b border-bncc-border/60 pb-4">
         <span class="text-xs font-semibold text-bncc-gold uppercase tracking-widest">Tri-Wing Framework</span>
@@ -45,37 +59,57 @@ import { CU_WINGS_DATA } from '../data/cuWings';
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         <!-- Army Structure Card -->
-        <div class="p-6 rounded-2xl bg-bncc-card border border-red-500/30 space-y-4 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                <h3 class="font-display font-bold text-xl text-slate-100">Army Wing</h3>
+        <div class="rounded-2xl bg-bncc-card border border-red-500/30 overflow-hidden flex flex-col justify-between shadow-lg group hover:border-red-500/60 transition-all">
+          <div>
+            <div class="relative aspect-[16/9] overflow-hidden bg-slate-900">
+              <img 
+                src="/images/ARMY/767674492_1591147979716852_3938133851416900865_n.jpg" 
+                alt="Army Wing Platoon" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-bncc-card via-bncc-dark/30 to-transparent"></div>
+              
+              <div class="absolute top-3 left-3">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-950/80 text-red-300 border border-red-500/40">ARMY WING</span>
               </div>
-              <span class="text-[11px] font-mono text-red-400 font-semibold uppercase">Est. 1976</span>
+
+              <!-- Army Logo Badge -->
+              <div class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full overflow-hidden border border-red-500/60 bg-bncc-dark shadow-md">
+                <img src="/images/army-logo.jpg" alt="Army Logo" class="w-full h-full object-cover" />
+              </div>
             </div>
 
-            <div class="space-y-3 text-sm text-slate-300">
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Parent Unit</span>
-                <span class="font-semibold text-red-300">Karnaphuli Regiment</span>
-                <span class="text-[11px] text-slate-400 block mt-0.5">Greater Chittagong & Hill Tracts</span>
-              </div>
-              
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Platoon Under Officer (PUO)</span>
-                <TodoBadge inline label="[TODO: confirm with wing officer]" />
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                  <h3 class="font-display font-bold text-xl text-slate-100">Army Wing</h3>
+                </div>
+                <span class="text-[11px] font-mono text-red-400 font-semibold uppercase">Est. 1976</span>
               </div>
 
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Role & Training</span>
-                <p class="text-xs text-slate-300">Tactical field craft, weapon handling, obstacle training, and parade drills on CU Central Field.</p>
+              <div class="space-y-3 text-sm text-slate-300">
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Parent Unit</span>
+                  <span class="font-semibold text-red-300">Karnaphuli Regiment</span>
+                  <span class="text-[11px] text-slate-400 block mt-0.5">Greater Chittagong & Hill Tracts</span>
+                </div>
+                
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Platoon Under Officer (PUO)</span>
+                  <TodoBadge inline label="[TODO: confirm with wing officer]" />
+                </div>
+
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Role & Training</span>
+                  <p class="text-xs text-slate-300 leading-relaxed">Tactical field craft, weapon handling, obstacle training, and parade drills on CU Central Field.</p>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Official Social Page -->
-          <div class="pt-4 border-t border-red-500/20">
+          <div class="p-6 pt-0">
             <a 
               href="https://facebook.com/CU.BNCC" 
               target="_blank" 
@@ -92,37 +126,57 @@ import { CU_WINGS_DATA } from '../data/cuWings';
         </div>
 
         <!-- Navy Structure Card -->
-        <div class="p-6 rounded-2xl bg-bncc-card border border-blue-500/30 space-y-4 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-3 h-3 rounded-full bg-blue-500"></div>
-                <h3 class="font-display font-bold text-xl text-slate-100">Navy Wing</h3>
+        <div class="rounded-2xl bg-bncc-card border border-blue-500/30 overflow-hidden flex flex-col justify-between shadow-lg group hover:border-blue-500/60 transition-all">
+          <div>
+            <div class="relative aspect-[16/9] overflow-hidden bg-slate-900">
+              <img 
+                src="/images/NAVAL/540761115_1271832504953789_9207567583756287727_n.jpg" 
+                alt="Navy Wing Flotilla" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-bncc-card via-bncc-dark/30 to-transparent"></div>
+              
+              <div class="absolute top-3 left-3">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-950/80 text-blue-300 border border-blue-500/40">NAVY WING</span>
               </div>
-              <span class="text-[11px] font-mono text-blue-400 font-semibold uppercase">Flotilla</span>
+
+              <!-- Naval Logo Badge -->
+              <div class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full overflow-hidden border border-blue-500/60 bg-bncc-dark shadow-md">
+                <img src="/images/naval-logo.jpg" alt="Naval Logo" class="w-full h-full object-cover" />
+              </div>
             </div>
 
-            <div class="space-y-3 text-sm text-slate-300">
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Parent Unit</span>
-                <span class="font-semibold text-blue-300">52 BNCC Flotilla, Chattogram</span>
-                <span class="text-[11px] text-slate-400 block mt-0.5">Maritime & Coastal Territory</span>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                  <h3 class="font-display font-bold text-xl text-slate-100">Navy Wing</h3>
+                </div>
+                <span class="text-[11px] font-mono text-blue-400 font-semibold uppercase">Flotilla</span>
               </div>
 
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Platoon Under Officer (PUO)</span>
-                <TodoBadge inline label="[TODO: confirm with wing officer]" />
-              </div>
+              <div class="space-y-3 text-sm text-slate-300">
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Parent Unit</span>
+                  <span class="font-semibold text-blue-300">52 BNCC Flotilla, Chattogram</span>
+                  <span class="text-[11px] text-slate-400 block mt-0.5">Maritime & Coastal Territory</span>
+                </div>
 
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Role & Training</span>
-                <p class="text-xs text-slate-300">Naval drill, seamanship, semaphore signaling, marine search & rescue operations.</p>
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Platoon Under Officer (PUO)</span>
+                  <TodoBadge inline label="[TODO: confirm with wing officer]" />
+                </div>
+
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Role & Training</span>
+                  <p class="text-xs text-slate-300 leading-relaxed">Naval drill, seamanship, semaphore signaling, marine search & rescue operations.</p>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Official Social Page -->
-          <div class="pt-4 border-t border-blue-500/20">
+          <div class="p-6 pt-0">
             <a 
               href="https://www.facebook.com/people/BNCC-Naval-Wing-University-of-Chittagong/100069411961559/" 
               target="_blank" 
@@ -139,37 +193,57 @@ import { CU_WINGS_DATA } from '../data/cuWings';
         </div>
 
         <!-- Air Structure Card -->
-        <div class="p-6 rounded-2xl bg-bncc-card border border-sky-500/30 space-y-4 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-3 h-3 rounded-full bg-sky-400"></div>
-                <h3 class="font-display font-bold text-xl text-slate-100">Air Wing</h3>
+        <div class="rounded-2xl bg-bncc-card border border-sky-500/30 overflow-hidden flex flex-col justify-between shadow-lg group hover:border-sky-500/60 transition-all">
+          <div>
+            <div class="relative aspect-[16/9] overflow-hidden bg-slate-900">
+              <img 
+                src="/images/AIR/563457544_795404739964887_6579338810834273875_n.jpg" 
+                alt="Air Wing Squadron" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-bncc-card via-bncc-dark/30 to-transparent"></div>
+              
+              <div class="absolute top-3 left-3">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-950/80 text-sky-300 border border-sky-500/40">AIR WING</span>
               </div>
-              <span class="text-[11px] font-mono text-sky-400 font-semibold uppercase">Squadron</span>
+
+              <!-- Air Logo Badge -->
+              <div class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full overflow-hidden border border-sky-500/60 bg-bncc-dark shadow-md">
+                <img src="/images/air-logo.jpg" alt="Air Logo" class="w-full h-full object-cover" />
+              </div>
             </div>
 
-            <div class="space-y-3 text-sm text-slate-300">
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Parent Unit</span>
-                <span class="font-semibold text-sky-300">57 BNCC Squadron, Chattogram</span>
-                <span class="text-[11px] text-slate-400 block mt-0.5">Chattogram Aviation Domain</span>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-3 h-3 rounded-full bg-sky-400"></div>
+                  <h3 class="font-display font-bold text-xl text-slate-100">Air Wing</h3>
+                </div>
+                <span class="text-[11px] font-mono text-sky-400 font-semibold uppercase">Squadron</span>
               </div>
 
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Platoon Under Officer (PUO)</span>
-                <TodoBadge inline label="[TODO: confirm with wing officer]" />
-              </div>
+              <div class="space-y-3 text-sm text-slate-300">
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Parent Unit</span>
+                  <span class="font-semibold text-sky-300">57 BNCC Squadron, Chattogram</span>
+                  <span class="text-[11px] text-slate-400 block mt-0.5">Chattogram Aviation Domain</span>
+                </div>
 
-              <div>
-                <span class="text-xs text-slate-400 block uppercase">Role & Training</span>
-                <p class="text-xs text-slate-300">Aeronautical theory, aeromodelling, radar fundamentals, and aviation leadership.</p>
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Platoon Under Officer (PUO)</span>
+                  <TodoBadge inline label="[TODO: confirm with wing officer]" />
+                </div>
+
+                <div>
+                  <span class="text-xs text-slate-400 block uppercase font-medium">Role & Training</span>
+                  <p class="text-xs text-slate-300 leading-relaxed">Aeronautical theory, aeromodelling, radar fundamentals, and aviation leadership.</p>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Official Social Page -->
-          <div class="pt-4 border-t border-sky-500/20">
+          <div class="p-6 pt-0">
             <a 
               href="https://facebook.com/bnccaircu" 
               target="_blank" 
@@ -183,6 +257,52 @@ import { CU_WINGS_DATA } from '../data/cuWings';
               <span class="px-2 py-0.5 rounded bg-slate-900/80 text-[10px] font-bold text-sky-200 shrink-0">Active</span>
             </a>
           </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Visual Montage: Contingent in Action -->
+    <section class="space-y-6">
+      <div class="flex items-center justify-between border-b border-bncc-border/60 pb-4">
+        <div>
+          <span class="text-xs font-semibold text-bncc-gold uppercase tracking-widest">Contingent Archives</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+            Contingent Moments in Action
+          </h2>
+        </div>
+        <a 
+          href="/#gallery" 
+          class="text-xs font-semibold text-bncc-gold hover:underline flex items-center gap-1"
+        >
+          <span>View All Drill Photos ↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        
+        <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 border border-bncc-border/80 group">
+          <img src="/images/COMBINED/769309488_1570782018392168_5872692205127787660_n.jpg" alt="Combined Tri-Wing Parade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark/80 to-transparent"></div>
+          <span class="absolute bottom-2 left-2 text-[11px] font-bold text-slate-200">Tri-Wing Parade</span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 border border-bncc-border/80 group">
+          <img src="/images/COMBINED/768604171_1570781875058849_5689067937339623361_n.jpg" alt="Guard of Honour" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark/80 to-transparent"></div>
+          <span class="absolute bottom-2 left-2 text-[11px] font-bold text-slate-200">Guard of Honour</span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 border border-bncc-border/80 group">
+          <img src="/images/NAVAL/518390506_1233624675441239_2163754421908215878_n.jpg" alt="Naval Seamanship" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark/80 to-transparent"></div>
+          <span class="absolute bottom-2 left-2 text-[11px] font-bold text-slate-200">Naval Seamanship</span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900 border border-bncc-border/80 group">
+          <img src="/images/ARMY/769703186_1593597202805263_7868192054640768701_n.jpg" alt="Hill Endurance March" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bncc-dark/80 to-transparent"></div>
+          <span class="absolute bottom-2 left-2 text-[11px] font-bold text-slate-200">Field Route March</span>
         </div>
 
       </div>
@@ -303,7 +423,7 @@ import { CU_WINGS_DATA } from '../data/cuWings';
         </div>
       </div>
 
-      <!-- Eligibility & Recruitment Standards -->
+      <!-- Eligibility & Recruitment Standards with CU Emblem -->
       <div class="space-y-6">
         <div class="border-b border-bncc-border/60 pb-3">
           <h2 class="font-display text-2xl font-bold text-slate-100">
@@ -312,10 +432,8 @@ import { CU_WINGS_DATA } from '../data/cuWings';
         </div>
         <div class="p-6 rounded-2xl bg-bncc-card border border-bncc-border space-y-4">
           <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 p-1 flex items-center justify-center shrink-0">
+              <img src="/images/cu-logo.png" alt="CU Crest" class="w-full h-full object-contain" />
             </div>
             <div>
               <h3 class="font-bold text-slate-100">Who Can Join BNCC CU?</h3>

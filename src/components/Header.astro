@@ -13,18 +13,31 @@ const currentPath = Astro.url.pathname;
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       
-      <!-- Brand & Actual BNCC Emblem -->
+      <!-- Brand with Dual Crests: BNCC Logo & CU Logo -->
       <a href="/" class="flex items-center gap-3.5 group focus:outline-none focus:ring-2 focus:ring-bncc-gold rounded-lg p-1">
-        <div class="w-12 h-12 rounded-full p-0.5 shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center">
-          <img 
-            src="/images/bncc-logo.png" 
-            alt="BNCC Official Logo" 
-            class="w-full h-full object-contain rounded-full drop-shadow" 
-          />
+        <div class="flex items-center -space-x-2">
+          <!-- BNCC Emblem -->
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-bncc-surface border border-bncc-gold/40 shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center z-10">
+            <img 
+              src="/images/bncc-logo.png" 
+              alt="BNCC Official Logo" 
+              class="w-full h-full object-contain rounded-full drop-shadow" 
+            />
+          </div>
+          <!-- CU Emblem -->
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-bncc-card border border-slate-700/60 shadow-lg group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center">
+            <img 
+              src="/images/cu-logo.png" 
+              alt="University of Chittagong Official Logo" 
+              class="w-full h-full object-contain rounded-full drop-shadow" 
+            />
+          </div>
         </div>
+
         <div class="flex flex-col">
-          <span class="font-display font-bold text-lg sm:text-xl text-slate-100 tracking-wide group-hover:text-bncc-gold transition-colors">
-            BNCC <span class="text-bncc-gold">CU</span>
+          <span class="font-display font-bold text-lg sm:text-xl text-slate-100 tracking-wide group-hover:text-bncc-gold transition-colors flex items-center gap-1.5">
+            <span>BNCC</span>
+            <span class="text-bncc-gold font-extrabold">CU</span>
           </span>
           <span class="text-[10px] sm:text-xs text-slate-400 font-medium tracking-wider uppercase">
             University of Chittagong
@@ -44,7 +57,7 @@ const currentPath = Astro.url.pathname;
           href="/#gallery" 
           class="px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-bncc-surface/60 transition-colors flex items-center gap-1"
         >
-          <span>📸 CU Moments</span>
+          <span>📸 Photo Gallery</span>
         </a>
         <a 
           href="/about" 
@@ -55,27 +68,27 @@ const currentPath = Astro.url.pathname;
 
         <div class="h-4 w-px bg-slate-800 mx-1"></div>
 
-        <!-- Wings Dropdown / Quick Links with Flag-Derived Authentic Colors -->
+        <!-- Wings Dropdown / Quick Links with Logos -->
         <a 
           href="/wings/army" 
-          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 ${currentPath === '/wings/army' ? 'text-red-400 bg-red-950/40 border border-red-500/40' : 'text-slate-300 hover:text-red-400 hover:bg-red-950/20'}`}
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${currentPath === '/wings/army' ? 'text-red-400 bg-red-950/40 border border-red-500/40' : 'text-slate-300 hover:text-red-400 hover:bg-red-950/20'}`}
         >
-          <span class="w-2 h-2 rounded-full bg-army-accent"></span>
-          Army Wing
+          <img src="/images/army-logo.jpg" alt="Army Logo" class="w-4 h-4 rounded-full object-cover border border-red-500/50" />
+          <span>Army Wing</span>
         </a>
         <a 
           href="/wings/navy" 
-          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 ${currentPath === '/wings/navy' ? 'text-blue-400 bg-blue-950/40 border border-blue-500/40' : 'text-slate-300 hover:text-blue-400 hover:bg-blue-950/20'}`}
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${currentPath === '/wings/navy' ? 'text-blue-400 bg-blue-950/40 border border-blue-500/40' : 'text-slate-300 hover:text-blue-400 hover:bg-blue-950/20'}`}
         >
-          <span class="w-2 h-2 rounded-full bg-navy-accent"></span>
-          Navy Wing
+          <img src="/images/naval-logo.jpg" alt="Naval Logo" class="w-4 h-4 rounded-full object-cover border border-blue-500/50" />
+          <span>Navy Wing</span>
         </a>
         <a 
           href="/wings/air" 
-          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 ${currentPath === '/wings/air' ? 'text-sky-400 bg-sky-950/40 border border-sky-500/40' : 'text-slate-300 hover:text-sky-400 hover:bg-sky-950/20'}`}
+          class={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${currentPath === '/wings/air' ? 'text-sky-400 bg-sky-950/40 border border-sky-500/40' : 'text-slate-300 hover:text-sky-400 hover:bg-sky-950/20'}`}
         >
-          <span class="w-2 h-2 rounded-full bg-air-accent"></span>
-          Air Wing
+          <img src="/images/air-logo.jpg" alt="Air Logo" class="w-4 h-4 rounded-full object-cover border border-sky-500/50" />
+          <span>Air Wing</span>
         </a>
       </nav>
 
@@ -114,7 +127,7 @@ const currentPath = Astro.url.pathname;
         href="/#gallery" 
         class="block px-3 py-2.5 rounded-md text-base font-medium text-amber-300 hover:bg-bncc-dark/50"
       >
-        📸 CU Moments Gallery
+        📸 Photo Gallery
       </a>
       <a 
         href="/about" 
@@ -129,24 +142,24 @@ const currentPath = Astro.url.pathname;
 
       <a 
         href="/wings/army" 
-        class={`flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/army' ? 'text-red-400 bg-red-950/40' : 'text-slate-300 hover:text-red-400 hover:bg-bncc-dark/50'}`}
+        class={`flex items-center gap-2.5 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/army' ? 'text-red-400 bg-red-950/40' : 'text-slate-300 hover:text-red-400 hover:bg-bncc-dark/50'}`}
       >
-        <span class="w-2.5 h-2.5 rounded-full bg-army-accent"></span>
-        Army Wing (Karnaphuli Regiment)
+        <img src="/images/army-logo.jpg" alt="Army Logo" class="w-5 h-5 rounded-full object-cover border border-red-500/50" />
+        <span>Army Wing (Karnaphuli Regiment)</span>
       </a>
       <a 
         href="/wings/navy" 
-        class={`flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/navy' ? 'text-blue-400 bg-blue-950/40' : 'text-slate-300 hover:text-blue-400 hover:bg-bncc-dark/50'}`}
+        class={`flex items-center gap-2.5 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/navy' ? 'text-blue-400 bg-blue-950/40' : 'text-slate-300 hover:text-blue-400 hover:bg-bncc-dark/50'}`}
       >
-        <span class="w-2.5 h-2.5 rounded-full bg-navy-accent"></span>
-        Navy Wing (52 BNCC Flotilla)
+        <img src="/images/naval-logo.jpg" alt="Naval Logo" class="w-5 h-5 rounded-full object-cover border border-blue-500/50" />
+        <span>Navy Wing (52 BNCC Flotilla)</span>
       </a>
       <a 
         href="/wings/air" 
-        class={`flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/air' ? 'text-sky-400 bg-sky-950/40' : 'text-slate-300 hover:text-sky-400 hover:bg-bncc-dark/50'}`}
+        class={`flex items-center gap-2.5 px-3 py-2.5 rounded-md text-base font-medium ${currentPath === '/wings/air' ? 'text-sky-400 bg-sky-950/40' : 'text-slate-300 hover:text-sky-400 hover:bg-bncc-dark/50'}`}
       >
-        <span class="w-2.5 h-2.5 rounded-full bg-air-accent"></span>
-        Air Wing (57 BNCC Squadron)
+        <img src="/images/air-logo.jpg" alt="Air Logo" class="w-5 h-5 rounded-full object-cover border border-sky-500/50" />
+        <span>Air Wing (57 BNCC Squadron)</span>
       </a>
     </div>
   </div>
